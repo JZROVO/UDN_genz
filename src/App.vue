@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref ,onMounted ,onBeforeUnmount }from 'vue'
+import { shareURL_fb, shareURL_line, shareURL_twitter } from "./utils/share";
 import './style.css';
 import {
   Chart,
@@ -872,18 +873,21 @@ function downloadimg(imgurl: string, filename: string = 'image.jpg'){
 
 
 //實作分享
+const sharebutton = ref(false)
 function share(){
-  if (navigator.share) {
-    navigator.share({
-      title: '我的職場動物測驗結果',
-      text: `我在測驗中的結果是 ${feature.value[0]}！快來試試看吧！`,
-      url: window.location.href, // 分享當前頁面
-    })
-    .then(() => console.log('分享成功'))
-    .catch((err) => console.error('分享失敗', err));
-  } else {
-    alert('此裝置不支援分享功能，請手動複製連結');
-  }
+  sharebutton.value = true
+  
+  //if (navigator.share) {
+  //  navigator.share({
+  //    title: '我的職場動物測驗結果',
+  //    text: `我在測驗中的結果是 ${feature.value[0]}！快來試試看吧！`,
+  //    url: window.location.href, // 分享當前頁面
+  //  })
+  //  .then(() => console.log('分享成功'))
+  //  .catch((err) => console.error('分享失敗', err));
+  //} else {
+  //  alert('此裝置不支援分享功能，請手動複製連結');
+  //}
 }
 
 
@@ -967,10 +971,17 @@ onBeforeUnmount(() => {
       <button class="share-btn" @click="share">分享結果</button>
       <button class="restart-btn" @click="showcounter=-1; answersScores=[]; chartdata=[]; noromalizechartdata=[]; feature=[]; maxIndex=null; twoconbine.length=0; createRadarChart([])">重新測驗</button>
     </div>
-    <div class="sharelink"> 
-       <button class="facebookshare">facebook</button>
-       <button>line</button>
-       <button>twitter</button>
+    <div class="sharelink" v-if="sharebutton"> 
+      <a :href="shareURL_fb" target="_blank" rel="noopener noreferrer">
+        <img :src="url+'FB-f-Logo.png'" alt="Facebook" class="facebookicon"/>
+      </a>
+      <a :href="shareURL_line" target="_blank" rel="noopener noreferrer">
+        <img :src="url+'line.png'" alt="Facebook" class="facebookicon"/>
+      </a>
+      <a :href="shareURL_twitter" target="_blank" rel="noopener noreferrer">
+        <img :src="url+'xlogo.png'" alt="Facebook" class="facebookicon"/>
+      </a>
+       
     </div>
   </div>
 
@@ -987,6 +998,18 @@ onBeforeUnmount(() => {
       <div class="imgsavetext">長按上方圖片即可儲存<br/>分享給朋友測測看，誰跟你最合拍！</div>
       <div class="buttonrow">
         <button class="share-btn" @click="share">分享測驗</button>
+        <div class="sharelink" v-if="sharebutton"> 
+          <a :href="shareURL_fb" target="_blank" rel="noopener noreferrer">
+            <img :src="url+'FB-f-Logo.png'" alt="Facebook" class="facebookicon"/>
+          </a>
+          <a :href="shareURL_line" target="_blank" rel="noopener noreferrer">
+            <img :src="url+'line.png'" alt="Facebook" class="facebookicon"/>
+          </a>
+          <a :href="shareURL_twitter" target="_blank" rel="noopener noreferrer">
+            <img :src="url+'xlogo.png'" alt="Facebook" class="facebookicon"/>
+          </a>
+          
+        </div>
         <button class="restart-btn" @click="showcounter=-1; answersScores=[]; chartdata=[]; noromalizechartdata=[]; feature=[]; maxIndex=null; twoconbine.length=0; createRadarChart([])">再玩一次</button>
       </div>
   </div>

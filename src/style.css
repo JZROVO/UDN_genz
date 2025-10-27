@@ -192,7 +192,7 @@ body{
 
 
 .start-btn{
-    margin-top:40px;
+    margin-top: 20px;
     width: 210px;
     height: 60px;
     background-color: #FFFFFF;
@@ -208,6 +208,23 @@ body{
     cursor: pointer;
     box-shadow: 4px 4px 0 rgba(0, 0, 0, 1) ;
 }
+
+
+@media (max-width: 414px) {
+    .start-btn{
+        width:175px;
+        height: 50px;
+        font-size: 22px;
+        line-height: 36px;
+        margin-top:0px
+    }
+}
+
+
+
+
+
+
 
 
 .start-btn:hover{
@@ -392,4 +409,21 @@ body{
     background-color: #000000;
     color: white;
     box-shadow: 0 0 0;
+}
+
+.sharelink{
+    gap:10px;
+    display: flex;
+    flex-direction: row;
+
+}
+
+
+
+
+
+.facebookicon{
+  width:36px;
+  height:36px;
+  border-radius: 50%;
 }

@@ -62,6 +62,17 @@ button {
   }
 }
 
+
+
+
+
+
+
+
+
+
+
+
 .progessbar{
     position:relative;
     max-width: 620px;
@@ -89,6 +100,7 @@ button {
 @media (max-width: 414px) {
     .progessbar{
         padding-top:40px;
+        max-width: 280px;
        
     } 
 }
@@ -130,6 +142,20 @@ button {
 
 
 
+@media (max-width: 414px) {
+    .questionpic{
+        max-width: 295px;
+        height: 232px;
+    } 
+}
+
+
+
+
+
+
+
+
 
 .questiontext{
     font-family: Noto Sans TC;
@@ -160,6 +186,21 @@ button {
 
     } 
 }
+
+
+
+@media (max-width: 414px) {
+    .questiontext{
+        max-width: 220px;
+        width:100%;
+        
+
+
+    } 
+}
+
+
+
 
 
 .questiondiscription{
@@ -225,12 +266,27 @@ button {
     .answerbtn{
         width: 100%;
         height: auto;
-        min-height: 48px;
-       
-       
-
+        min-height: 48px;    
     } 
 }
+
+
+
+@media (max-width: 414px) {
+    .answerbtn{
+        width: 100%;
+        min-height: 48px;    
+    } 
+}
+
+
+
+
+
+
+
+
+
 
 
 
@@ -262,6 +318,18 @@ button {
     } 
 }
 
+@media (max-width: 414px) {
+    .answers{
+        max-width: 280px;
+    } 
+}
+
+
+
+
+
+
+
 
 @media (max-width: 768px) {
     .answertext{    
@@ -270,6 +338,14 @@ button {
     } 
 }
 
+
+
+@media (max-width: 414px) {
+    .answertext{    
+        max-width: 244px;
+        
+    } 
+}
 
 
 
