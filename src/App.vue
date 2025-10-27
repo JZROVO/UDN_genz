@@ -1,0 +1,1024 @@
+<script setup lang="ts">
+import { ref ,onMounted ,onBeforeUnmount }from 'vue'
+import './style.css';
+import {
+  Chart,
+  registerables,
+  RadialLinearScale
+} from 'chart.js'
+import ChartDataLabels from 'chartjs-plugin-datalabels' 
+import Questions from './components/icons/questions.vue'
+import finalquestion from './components/icons/finalquestion.vue';
+import card from './components/icons/card.vue';
+
+
+
+
+const url = "https://vip.udn.com/newmedia/genz_workplace_quiz/img/"
+
+
+
+
+
+const data=[
+  {
+    id: 1,
+    question: 'Q1：下班後工作群組LINE訊息還跳不停，你會怎麼做？',
+    options: [
+      { id: 1, text: '馬上回，責任感驅使', score: 1},
+      { id: 2, text: '看內容再決定要不要回', score: 2 },
+      { id: 3, text: '已讀不回，這是我自己的時間' , score: 3},
+      { id: 4, text: '直接關通知，根本不看訊息', score: 4 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic02_02_pc.png',
+    questionpicmob: url+'PAD/genz_workplace_quiz_pic02_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_01_pc.png',
+    progressbarpad: url + 'PAD/genz_workplace_quiz_bar_01_padmob.png',
+    filter: url+'PC/genz_workplace_quiz_pic02_01_pc.png',
+    filterhover: url+'PC/genz_workplace_quiz_pic02_0102_pc.png',
+    filtermob: './assets/filter2mob.png',
+    filtermobhover:'./assets/filter2mobhover.png',
+    filterbgc:"rgba(228, 171, 41, 0.9)",
+    bgc: '#FCCE42',
+  },
+   {
+    id: 2,
+    question: 'Q2：已規劃好請假出國10天，但突然遇到公司忙碌高峰期，你會？',
+    options: [
+      { id: 1, text: '取消休假，另作安排', score: 1},
+      { id: 2, text: '請假但帶著電腦準備支援', score: 2 },
+      { id: 3, text: '詢問主管後再決定是否調整' , score: 3},
+      { id: 4, text: '假照請，生活安排比較重要', score: 4 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic02_02_pc.png',
+    questionpicmob: url+'PAD/genz_workplace_quiz_pic02_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_02_pc.png',
+    progressbarpad: url + 'PAD/genz_workplace_quiz_bar_02_padmob.png',
+    filter: './assets/filter1pc.png',
+    filtermob: './assets/filter2mob.png',
+    bgc: '#FCCE42',
+  },
+  {
+    id: 3,
+    question: 'Q3：假日公司有個緊急專案需要支援，而且會給加班費或補休，你會怎麼做？',
+    options: [
+      { id: 1, text: '立刻答應，全力支援，完成任務最重要', score: 1},
+      { id: 2, text: '其實並不想去，但礙於主管或公司的壓力，只好硬著頭皮答應', score: 2 },
+      { id: 3, text: '假日我傾向安排自己的計畫，除非情況非常特殊才會答應' , score: 3},
+      { id: 4, text: '假日是我的私人時間，即使再緊急也不會到公司加班', score: 4 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic02_02_pc.png',
+    questionpicmob:url+'PAD/genz_workplace_quiz_pic02_02_padmob.png',
+    progressbar:  url + 'PC/genz_workplace_quiz_bar_03_pc.png',
+    progressbarpad: url + 'PAD/genz_workplace_quiz_bar_03_padmob.png',
+    filter: './assets/filter1pc.png',
+    filtermob: './assets/filter2mob.png',
+    bgc: '#FCCE42',
+  },
+  {
+    id: 4,
+    question: 'Q4：你對「開放式辦公／工作空間」的感覺是？',
+    options: [
+      { id: 1, text: '喜歡，大家比較好交流', score: 1},
+      { id: 2, text: '無感，對我的工作沒差', score: 2 },
+      { id: 3, text: '不喜歡，很吵又難專注' , score: 3},
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic02_02_pc.png',
+    questionpicmob:url+'PAD/genz_workplace_quiz_pic02_02_padmob.png',
+    progressbar:  url + 'PC/genz_workplace_quiz_bar_04_pc.png',
+    progressbarpad: url + 'PAD/genz_workplace_quiz_bar_04_padmob.png',
+    filter: './assets/filter1pc.png',
+    filtermob: './assets/filter2mob.png',
+    bgc: '#FCCE42',
+    
+  },
+  {
+    id: 5,
+    question: 'Q5：公司開始用數位工具監控工作（如螢幕截圖、滑鼠活動），你覺得？',
+    options: [
+      { id: 1, text: '完全反對，覺得侵犯隱私', score: 4},
+      { id: 2, text: '接受部分監控，但不能太過頭', score: 3 },
+      { id: 3, text: '沒什麼特別感覺' , score: 2},
+      { id: 4, text: '覺得合理，只要能提升效率就好', score: 1 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic02_02_pc.png',
+    questionpicmob: url+'PAD/genz_workplace_quiz_pic02_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_05_pc.png',
+    progressbarpad: url + 'PAD/genz_workplace_quiz_bar_05_padmob.png',
+    filter: './assets/filter1pc.png',
+    filtermob: './assets/filter2mob.png',
+    bgc: '#FCCE42',
+  },
+   {
+    id: 6,
+    question: 'Q6：當你在工作中提出想法或意見時，你感受到的心理安全程度如何？',
+    options: [
+      { id: 1, text: '幾乎不敢提出意見，擔心被批評或忽略', score: 1},
+      { id: 2, text: '偶爾會提出想法，但仍擔心受到負面評價', score: 2 },
+      { id: 3, text: '大多數情況下能安心表達，偶爾擔心反應' , score: 3},
+      { id: 4, text: '完全能安心提出意見，感覺想法會被尊重與重視', score: 4 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic03_02_pc.png',
+    questionpicmob: url+'PAD/genz_workplace_quiz_pic03_02_padmob.png',
+    progressbar:  url + 'PC/genz_workplace_quiz_bar_06_pc.png',
+    progressbarpad: url + 'PAD/genz_workplace_quiz_bar_06_padmob.png',
+    filter: url+'PC/genz_workplace_quiz_pic03_01_pc.png',
+    filterhover: url+'PC/genz_workplace_quiz_pic03_0102_pc.png',
+    filtermob: './assets/filter2mob.png',
+    filtermobhover:'./assets/filter2mobhover.png',
+    filterbgc:"rgba(234, 122, 176, 0.9)",
+    bgc: '#EA86B6',
+  },
+  {
+    id: 7,
+    question: 'Q7：當你面臨難以承擔的工作量，感到壓力山大時，你會怎麼做？',
+    options: [
+      { id: 1, text: '默默承受所有壓力，獨自扛下工作', score: 1},
+      { id: 2, text: '自己調整工作優先順序和時間管理，盡力完成任務', score: 2 },
+      { id: 3, text: '尋求同事支持或團隊協作，分擔壓力' , score: 3},
+      { id: 4, text: '直接向主管反映，要求調整工作量', score: 4 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic03_02_pc.png',
+    questionpicmob:url+'PAD/genz_workplace_quiz_pic03_02_padmob.png',
+    progressbar:  url + 'PC/genz_workplace_quiz_bar_07_pc.png',
+    progressbarpad: url + 'PAD/genz_workplace_quiz_bar_07_padmob.png',
+    filter: './assets/filter2pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(234, 122, 176, 0.9)",
+    bgc: '#EA86B6',
+  }
+  ,
+   {
+    id: 8,
+    question: 'Q8：開會時主管突然當眾嚴厲批評你的工作表現，語氣讓你感到不舒服，你會怎麼做？',
+    options: [
+      { id: 1, text: '靜靜接受，努力在下次表現更好', score: 1},
+      { id: 2, text: '尋求同事支持，讓大家一起反映問題，保護自己不被孤立', score: 2 },
+      { id: 3, text: '私下找主管談，說明自己的感受與看法，希望能改善溝通方式' , score: 3},
+      { id: 4, text: '當場表明這樣的批評讓你感覺被霸凌，不接受這種方式', score: 4 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic03_02_pc.png',
+    questionpicmob: url+'PAD/genz_workplace_quiz_pic03_02_padmob.png',
+    progressbar:  url + 'PC/genz_workplace_quiz_bar_08_pc.png',
+    progressbarpad: url + 'PAD/genz_workplace_quiz_bar_08_padmob.png',
+    filter: './assets/filter2pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(234, 122, 176, 0.9)",
+    bgc: '#EA86B6',
+  },
+   {
+    id: 9,
+    question: 'Q9：當你在工作中犯錯時，你覺得主管和團隊對錯誤的容忍與支持程度如何？',
+    options: [
+      { id: 1, text: '錯誤會被責備或批評，很少獲得支持', score: 1},
+      { id: 2, text: '偶爾會給予建議，但仍有壓力感', score: 2 },
+      { id: 3, text: '多數情況下能獲得指導與協助，錯誤不會受到過度批評' , score: 3},
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic03_02_pc.png',
+    questionpicmob: url+'PAD/genz_workplace_quiz_pic03_02_padmob.png',
+    progressbar:  url + 'PC/genz_workplace_quiz_bar_09_pc.png',
+    progressbarpad: url + 'PAD/genz_workplace_quiz_bar_09_padmob.png',
+    filter: './assets/filter2pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(234, 122, 176, 0.9)",
+    bgc: '#EA86B6',
+  }
+  ,
+   {
+    id: 10,
+    question: 'Q10：當你在職場遇到性騷擾或不公平對待時，你會怎麼處理？',
+    options: [
+      { id: 1, text: '先忍下來，怕講了影響職場氣氛或升遷', score: 1},
+      { id: 2, text: '直接提離職或申請轉部門', score: 2},
+      { id: 3, text: '先找信任的同事或前輩討論看法' , score: 3},
+      { id: 4, text: '直接透過人資或正式管道反映', score: 4 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic03_02_pc.png',
+    questionpicmob: url+'PAD/genz_workplace_quiz_pic03_02_padmob.png',
+    progressbar:  url + 'PC/genz_workplace_quiz_bar_10_pc.png',
+    progressbarpad: url + 'PAD/genz_workplace_quiz_bar_10_padmob.png',
+    filter: './assets/filter2pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(234, 122, 176, 0.9)",
+    bgc: '#EA86B6',
+  }
+  ,
+   {
+    id: 11,
+    question: 'Q11：你偏好的上班模式是？',
+    options: [
+      { id: 1, text: '每天進辦公室', score: 1},
+      { id: 2, text: '完全遠距，在家上班', score: 2 },
+      { id: 3, text: '混合模式，一周內部分天數進公司，部分天數遠距' , score: 3},
+      { id: 4, text: '彈性選擇，視個人專案或工作需求調整', score: 4 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic04_02_pc.png',
+    questionpicmob: url+'PAD/genz_workplace_quiz_pic04_02_padmob.png',
+    progressbar:  url + 'PC/genz_workplace_quiz_bar_11_pc.png',
+    progressbarpad:url + 'PAD/genz_workplace_quiz_bar_11_padmob.png',
+    filter: url+'PC/genz_workplace_quiz_pic04_01_pc.png',
+    filterhover: url+'PC/genz_workplace_quiz_pic04_0102_pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(110,199,86,0.9)",
+    bgc: '#79D95D',
+  }
+  ,
+   {
+    id: 12,
+    question: 'Q12：如果公司讓你每周有3天遠距，但薪水少5%，你會？',
+    options: [
+      { id: 1, text: '完全OK，自由最重要', score: 4},
+      { id: 2, text: '有點掙扎，但我可能願意試', score: 3 },
+      { id: 3, text: '不太願意，生活成本壓力很大' , score: 2},
+      { id: 4, text: '絕對不要，我工作是為了錢', score: 1 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic04_02_pc.png',
+    questionpicmob: url+'PAD/genz_workplace_quiz_pic04_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_12_pc.png',
+    progressbarpad:url + 'PAD/genz_workplace_quiz_bar_12_padmob.png',
+    filter: './assets/filter2pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(110,199,86,0.9)",
+    bgc: '#79D95D',
+  }
+  ,
+   {
+    id: 13,
+    question: 'Q13：如果公司從下個月開始實施周休三日，且薪資不會因此減少，你的看法是什麼？',
+    options: [
+      { id: 1, text: '非常期待，可利用額外時間休息或發展興趣', score: 3},
+      { id: 2, text: '樂於嘗試，但希望仍能維持工作與生活平衡', score: 2 },
+      { id: 3, text: '擔心工作量集中在更少的工作天數，反而增加壓力' , score: 1},
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic04_02_pc.png',
+    questionpicmob: url+'PAD/genz_workplace_quiz_pic04_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_13_pc.png',
+    progressbarpad:url + 'PAD/genz_workplace_quiz_bar_13_padmob.png',
+    filter: './assets/filter2pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(110,199,86,0.9)",
+    bgc: '#79D95D',
+  }
+  ,
+   {
+    id: 14,
+    question: 'Q14：你對海外求職工作的想法是？',
+    options: [
+      { id: 1, text: '一生至少要去海外工作一次，拓展眼界，增加職場移動力', score: 3},
+      { id: 2, text: '有機會當然很好，但不會刻意追求', score: 2 },
+      { id: 3, text: '不太想出國工作，留在熟悉的地方比較自在' , score: 1},
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic04_02_pc.png',
+    questionpicmob:url+'PAD/genz_workplace_quiz_pic04_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_14_pc.png',
+    progressbarpad:url + 'PAD/genz_workplace_quiz_bar_14_padmob.png',
+    filter: './assets/filter2pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(110,199,86,0.9)",
+    bgc: '#79D95D',
+  }
+  ,
+   {
+    id: 15,
+    question: 'Q15：如果現在有多種工作選擇，你會偏向哪一種？',
+    options: [
+      { id: 1, text: '年薪穩定、升遷清楚的大企業', score: 1},
+      { id: 2, text: '自由彈性、專案制但收入不固定', score: 2 },
+      { id: 3, text: '一邊上班、一邊經營副業' , score: 3},
+      { id: 4, text: '不想選邊站，還在觀望', score: 4 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic04_02_pc.png',
+    questionpicmob:url+'PAD/genz_workplace_quiz_pic04_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_15_pc.png',
+    progressbarpad:url + 'PAD/genz_workplace_quiz_bar_15_padmob.png',
+    filter: './assets/filter2pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(110,199,86,0.9)",
+    bgc: '#79D95D',
+  }
+  ,
+   {
+    id: 16,
+    question: 'Q16：你選擇一份工作的首要考量是什麼？',
+    options: [
+      { id: 1, text: '薪資條件符合期待', score: 1},
+      { id: 2, text: '工作與個人生活有好的平衡', score: 2 },
+      { id: 3, text: '有明確的發展空間與升遷機會' , score: 3},
+      { id: 4, text: '能夠持續學習與成長', score: 4 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic05_02_pc.png',
+    questionpicmob: url+'PAD/genz_workplace_quiz_pic05_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_16_pc.png',
+    progressbarpad:url + 'PAD/genz_workplace_quiz_bar_16_padmob.png',
+    filter: url+'PC/genz_workplace_quiz_pic05_01_pc.png',
+    filterhover: url+'PC/genz_workplace_quiz_pic05_0102_pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(227,120,93,0.9)",
+    bgc: '#FF7F5F',
+  },
+  {
+    id: 17,
+    question: 'Q17：在選擇工作時，你是否會在意一家公司是否具備清楚的理念與社會責任？',
+    options: [
+      { id: 1, text: '非常在意，是求職的重要參考標準', score: 3},
+      { id: 2, text: '有一點在意，但通常不影響選擇', score: 2 },
+      { id: 3, text: '完全不在意，只看薪水和職務內容' , score: 1},
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic05_02_pc.png',
+    questionpicmob:  url+'PAD/genz_workplace_quiz_pic05_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_17_pc.png',
+    progressbarpad:url + 'PAD/genz_workplace_quiz_bar_17_padmob.png',
+    filter: './assets/filter2pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(227,120,93,0.9)",
+    bgc: '#FF7F5F',
+  },
+  {
+    id: 18,
+    question: 'Q18：你會把以下哪個工作目標放在第一位？',
+    options: [
+      { id: 1, text: '薪水高、賺更多錢', score: 1},
+      { id: 2, text: '做自己真正喜歡、享受的工作', score: 3 },
+      { id: 3, text: '對社會有貢獻、有意義感的工作' , score: 4},
+      { id: 4, text: '在自己的領域做到最好、發揮專業實力', score: 4 },
+      { id: 5, text: '做能讓大家尊敬、仰慕的工作', score: 2 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic05_02_pc.png',
+    questionpicmob:  url+'PAD/genz_workplace_quiz_pic05_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_18_pc.png',
+    progressbarpad:url + 'PAD/genz_workplace_quiz_bar_18_padmob.png',
+    filter: './assets/filter2pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(227,120,93,0.9)",
+    bgc: '#FF7F5F',
+  },
+  {
+    id: 19,
+    question: 'Q19：你心目中追求的首要「成功」定義是？',
+    options: [
+      { id: 1, text: '擁有高收入與財富自由', score: 1},
+      { id: 2, text: '成為主管或專業領導人', score: 2 },
+      { id: 3, text: '能兼顧事業與生活' , score: 3},
+      { id: 4, text: '做自己有熱情或有意義的事', score: 4 },
+      { id: 5, text: '產生社會影響力或幫助他人', score: 4 },
+      { id: 6, text: '不照傳統定義，自己開心就好', score: 3 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic05_02_pc.png',
+    questionpicmob:  url+'PAD/genz_workplace_quiz_pic05_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_19_pc.png',
+    progressbarpad:url + 'PAD/genz_workplace_quiz_bar_19_padmob.png',
+    filter: './assets/filter2pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(227,120,93,0.9)",
+    bgc: '#FF7F5F',
+  },
+  {
+    id: 20,
+    question: 'Q20：如果能完全自主安排退休時間，你希望的模式是？',
+    options: [
+      { id: 1, text: '越早退休越好，人生不該被工作綁死，要趁年輕去玩', score: 1},
+      { id: 2, text: '持續工作到傳統退休年齡，因為工作本身就是成就感來源', score: 2 },
+      { id: 3, text: '階段性退休，例如50歲後改做半職或彈性工時，慢慢轉入自由生活' , score: 3},
+      { id: 4, text: '不設「退休」概念，人生就是邊工作邊生活，做到想停為止', score: 4 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic05_02_pc.png',
+    questionpicmob:  url+'PAD/genz_workplace_quiz_pic05_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_20_pc.png',
+    progressbarpad:url + 'PAD/genz_workplace_quiz_bar_20_padmob.png',
+    filter: './assets/filter2pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(227,120,93,0.9)",
+    bgc: '#FF7F5F',
+  },
+  {
+    id: 21,
+    question: 'Q21：你覺得一份工作至少做多久再離職比較好？',
+    options: [
+      { id: 1, text: '沒有固定期限，如果不適合就離開', score: 1},
+      { id: 2, text: '2~3年，累積經驗再換', score: 2 },
+      { id: 3, text: '5年以上，穩定發展比較好' , score: 3},
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic06_02_pc.png',
+    questionpicmob:  url+'PAD/genz_workplace_quiz_pic06_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_21_pc.png',
+    progressbarpad:url + 'PAD/genz_workplace_quiz_bar_21_padmob.png',
+    filter: url+'PC/genz_workplace_quiz_pic06_01_pc.png',
+    filterhover: url+'PC/genz_workplace_quiz_pic06_0102_pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(68,185,211,0.9)",
+    bgc: '#6BCCE2',
+  },
+  {
+    id: 22,
+    question: 'Q22：當你對工作失望，覺得再投入也沒有回報時，你會？',
+    options: [
+      { id: 1, text: '嘗試溝通或提出改善建議，還想挽回狀況', score: 3},
+      { id: 2, text: '立刻辭職，果斷離開並尋找更適合的舞台', score: 1 },
+      { id: 3, text: '留下來但降低投入，同時默默準備找下一份工作' , score: 2},
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic06_02_pc.png',
+    questionpicmob: url+'PAD/genz_workplace_quiz_pic06_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_22_pc.png',
+    progressbarpad:url + 'PAD/genz_workplace_quiz_bar_22_padmob.png',
+    filter: './assets/filter2pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(68,185,211,0.9)",
+    bgc: '#6BCCE2',
+  },
+   {
+    id: 23,
+    question: 'Q23：你對於自己未來的職涯方向是否清晰？',
+    options: [
+      { id: 1, text: '非常清楚，已有明確規劃與目標', score: 4},
+      { id: 2, text: '有大致方向，但細節還在摸索', score: 3 },
+      { id: 3, text: '還在探索階段，想多嘗試不同可能' , score: 2},
+      { id: 4, text: '感到迷惘，不知道自己適合什麼', score: 1 },
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic06_02_pc.png',
+    questionpicmob: url+'PAD/genz_workplace_quiz_pic06_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_23_pc.png',
+    progressbarpad:url + 'PAD/genz_workplace_quiz_bar_23_padmob.png',
+    filter: './assets/filter2pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(68,185,211,0.9)",
+    bgc: '#6BCCE2',
+  },
+   {
+    id: 24,
+    question: 'Q24：你在個人職涯規畫上，比較傾向以下哪一種方式？',
+    options: [
+      { id: 1, text: '長期待在同一家公司，深耕專業並累積經驗', score: 3},
+      { id: 2, text: '多換工作，在不同公司驗證並提升自己的履歷價值', score: 2 },
+      { id: 3, text: '斜槓不同產業，建立多元且跨領域的能力' , score: 1},
+    ],
+    questionpic: url + 'PC/genz_workplace_quiz_pic06_02_pc.png',
+    questionpicmob: url+'PAD/genz_workplace_quiz_pic06_02_padmob.png',
+    progressbar: url + 'PC/genz_workplace_quiz_bar_24_pc.png',
+    progressbarpad:url + 'PAD/genz_workplace_quiz_bar_24_padmob.png',
+    filter: './assets/filter2pc.png',
+    filtermob: './assets/filter2mob.png',
+    filterbgc:"rgba(68,185,211,0.9)",
+    bgc: '#6BCCE2',
+  },
+
+
+]
+
+
+const showcounter = ref(-1);
+const answersScores = ref<number[]>([])
+
+
+function handleSelect(score: number) {
+  answersScores.value.push(score)  // 將分數存入陣列
+  console.log('目前分數陣列:', answersScores.value)
+  
+  // 顯示下一題
+  if (showcounter.value < data.length ) {
+    showcounter.value += 1
+  } else {
+    showcounter.value = 25
+    console.log('問卷完成')
+    chartdatacul()
+    noromalize()
+    createRadarChart(Object.values(noromalizechartdata.value))
+    createRadarChartmob(Object.values(noromalizechartdata.value))
+    seperate()
+  }
+}
+
+const chartdata = ref<number[]>([])
+
+function chartdatacul(){
+  for(let i=0;i<24;i+=5){
+    const sum = answersScores.value[i]+answersScores.value[i+1]+answersScores.value[i+2]+answersScores.value[i+3]+answersScores.value[i+4]
+   
+    chartdata.value.push(sum)
+  }
+  console.log(chartdata.value)
+}
+
+const noromalizechartdata = ref<number[]>([])
+
+
+function noromalize(){
+  const max=[19,19,18,19,13]
+  for(let i=0;i<chartdata.value.length;i++){
+    noromalizechartdata.value[i] = Math.round(chartdata.value[i] / max[i] * 100)
+    
+  }
+  console.log(noromalizechartdata.value)
+} 
+
+
+//圖表區
+
+Chart.register(...registerables, ChartDataLabels)
+
+const chartRef = ref<HTMLCanvasElement | null>(null)
+let chartInstance: Chart | null = null
+
+// 範例 normalizeChartData，實際可從 props 或父組件傳入
+//const normalizeChartData = ref<number[]>([80, 65, 90, 75, 60])
+
+const radarLabels = ['職場自主性', '心理安全感', '工作彈性', '職涯成長', '職涯穩定度']
+
+function createRadarChart(data: number[]) {
+  if (!chartRef.value) return
+
+  // 若已有圖表，先銷毀
+  if (chartInstance) chartInstance.destroy()
+
+  chartInstance = new Chart(chartRef.value, {
+    type: 'radar' as const,
+    data: {
+      labels: radarLabels,
+      datasets: [
+        {
+          label: '你的分數',
+          data,
+          fill: true,
+          backgroundColor: 'rgba(252, 206, 66, 0.4)',
+          borderColor: '#FCCE42',
+          pointBackgroundColor: '#FCCE42',
+          pointBorderColor: '#fff',
+          pointHoverBackgroundColor: '#fff',
+          pointHoverBorderColor: '#FCCE42',
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      elements: { line: { borderWidth: 3 } },
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: true },   
+        datalabels: {
+          display: false, // ← 關掉預設 datalabels
+        },
+      },
+      scales: {
+        r: {
+          angleLines: { display: true },
+          suggestedMin: 0,
+          suggestedMax: 100,
+          ticks: { 
+            display: false ,
+            stepSize: 25
+          },
+          pointLabels: {
+            padding: 2,
+          },
+        },
+      },
+    },
+    plugins: [
+    {
+      id: 'fixedLabelAbove',
+      afterDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!scales.r) return;
+
+        const rScale = scales.r as any;
+        const centerX = (chartArea.left + chartArea.right) / 2;
+        const centerY = (chartArea.top + chartArea.bottom) / 2;
+        const outerRadius = rScale.drawingArea; // 外圈半徑
+
+        ctx.save();
+        ctx.fillStyle = '#000';
+        ctx.font = 'bold 14px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+
+        const labels = chart.data.labels || [];
+        const dataset = chart.data.datasets[0];
+        if (!dataset) return;
+        const values = dataset.data as number[];
+
+        const total = labels.length;
+        const extraOffset = 10;
+        labels.forEach((label, i) => {
+          const angle = (Math.PI * 2 * i) / total - Math.PI / 2; // 從頂部開始
+          
+          // 固定半徑，文字位置在外圈上方
+          const x = centerX + Math.cos(angle) * (outerRadius + 10); // 20px 往外偏移
+          const y = centerY + Math.sin(angle) * (outerRadius + 10);
+
+          // 在外圈文字上方寫分數
+          const value = values[i] as number;
+          ctx.fillText(String(value), x, y);
+        });
+
+        ctx.restore();
+      },
+    },
+  ],
+  })
+}
+
+
+
+//手機圖表區
+
+Chart.register(...registerables, ChartDataLabels)
+
+const chartRefmob = ref<HTMLCanvasElement | null>(null)
+let chartInstancemob: Chart | null = null
+
+// 範例 normalizeChartData，實際可從 props 或父組件傳入
+//const normalizeChartData = ref<number[]>([80, 65, 90, 75, 60])
+
+function createRadarChartmob(data: number[]) {
+  if (!chartRefmob.value) return
+
+  // 若已有圖表，先銷毀
+  if (chartInstancemob) chartInstancemob.destroy()
+
+  chartInstancemob = new Chart(chartRefmob.value, {
+    type: 'radar' as const,
+    data: {
+      labels: radarLabels,
+      datasets: [
+        {
+          label: '你的分數',
+          data,
+          fill: true,
+          backgroundColor: 'rgba(255, 255, 255,0.6)',
+          borderColor: '#FCCE42',
+          pointBackgroundColor: '#FCCE42',
+          pointBorderColor: '#fff',
+          pointHoverBackgroundColor: '#fff',
+          pointHoverBorderColor: '#FCCE42',
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      elements: { line: { borderWidth: 3 } },
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: true },   
+        datalabels: {
+          display: false, // ← 關掉預設 datalabels
+        },
+      },
+      scales: {
+        r: {
+          angleLines: { display: true },
+          suggestedMin: 0,
+          suggestedMax: 100,
+          ticks: { 
+            display: false ,
+            stepSize: 25
+          },
+          pointLabels: {
+            padding: 2,
+          },
+        },
+      },
+    },
+    plugins: [
+    {
+      id: 'fixedLabelAbove',
+      afterDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!scales.r) return;
+
+        const rScale = scales.r as any;
+        const centerX = (chartArea.left + chartArea.right) / 2;
+        const centerY = (chartArea.top + chartArea.bottom) / 2;
+        const outerRadius = rScale.drawingArea; // 外圈半徑
+
+        ctx.save();
+        ctx.fillStyle = '#000';
+        ctx.font = 'bold 14px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+
+        const labels = chart.data.labels || [];
+        const dataset = chart.data.datasets[0];
+        if (!dataset) return;
+        const values = dataset.data as number[];
+
+        const total = labels.length;
+        const extraOffset = 10;
+        labels.forEach((label, i) => {
+          const angle = (Math.PI * 2 * i) / total - Math.PI / 2; // 從頂部開始
+          
+          // 固定半徑，文字位置在外圈上方
+          const x = centerX + Math.cos(angle) * (outerRadius + 10); // 20px 往外偏移
+          const y = centerY + Math.sin(angle) * (outerRadius + 10);
+
+          // 在外圈文字上方寫分數
+          const value = values[i] as number;
+          ctx.fillText(String(value), x, y);
+        });
+
+        ctx.restore();
+      },
+    },
+  ],
+  })
+}
+
+
+
+
+
+
+
+
+
+
+//分類條件
+
+
+function condition1(): boolean {
+  // 篩出大於等於 75 的數值
+  const threeconbine = noromalizechartdata.value.filter(v => v >= 75)
+
+  // 至少三個且最大減最小 ≤ 15
+  if (threeconbine.length >= 3) {
+    const max = Math.max(...threeconbine)
+    const min = Math.min(...threeconbine)
+
+    if (max - min <= 15) {
+      return true
+    }
+  }
+
+  return false
+}
+
+const twoconbine: { index: number, value: number }[] = []
+
+function condition2() {
+  let count = 0
+  twoconbine.length = 0
+
+  noromalizechartdata.value.forEach((v, idx) => {
+    if (v >= 75) {
+      count++
+      twoconbine.push({ index: idx, value: v })
+    }
+  })
+
+  // 取得值陣列計算差距
+  const values = twoconbine.map(item => item.value)
+
+  if (count === 2 && (values.length && Math.max(...values) - Math.min(...values) < 10)) {
+    return true
+  }
+  return false
+}
+
+const maxIndex = ref<number | null>(null)
+function condition3(): boolean {
+  if (!noromalizechartdata.value.length) return false
+
+  // 找最大值與索引
+  const maxItem = noromalizechartdata.value.reduce(
+    (prev, curr, idx) => (curr > prev.value ? { value: curr, index: idx } : prev),
+    { value: noromalizechartdata.value[0], index: 0 }
+  )
+
+  if (maxItem.value > 75) {
+    maxIndex.value = maxItem.index
+    return true
+  }
+
+  maxIndex.value = null
+  return false
+}
+
+
+
+
+//實作分類
+
+const feature =  ref<string[]>([])
+
+function seperate(){
+  if (Math.max(...Object.values(noromalizechartdata.value))-Math.min(...Object.values(noromalizechartdata.value)) < 15 && Math.min(...Object.values(noromalizechartdata.value))>=40  )
+  {
+    console.log(Math.max(...Object.values(noromalizechartdata.value))-Math.min(...Object.values(noromalizechartdata.value)))
+    feature.value = ["海豚", url+"PC/genz_workplace_quiz_pic07_0112_dolphin_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0212_dolphin_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0112_dolphin_padmob.jpg"];     
+  }else if(condition1()===true){
+    feature.value = ["獅子", url+"PC/genz_workplace_quiz_pic07_0111_lion_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0211_lion_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0111_lion_padmob.jpg"];
+  }else if(condition2()===true){
+    if (twoconbine[0].index===0 && twoconbine[1].index===1){
+      feature.value = ["貓", url+"PC/genz_workplace_quiz_pic07_0101_cat_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0201_cat_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0112_cat_padmob.jpg"]
+    }else if(twoconbine[0].index===0 && twoconbine[1].index===2){
+      feature.value = ["狐狸", url+"PC/genz_workplace_quiz_pic07_0106_fox_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0206_fox_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0106_fox_padmob.jpg"]
+    }else if(twoconbine[0].index===0 && twoconbine[1].index===3){
+      feature.value = ["老鷹", url+"PC/genz_workplace_quiz_pic07_0108_eagle_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0208_eagle_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0108_eagle_padmob.jpg"]
+    }else if(twoconbine[0].index===0 && twoconbine[1].index===4){
+      feature.value = ["大象", url+"PC/genz_workplace_quiz_pic07_0105_elephant_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0205_elephant_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0105_elephant_padmob.jpg"]
+    }else if(twoconbine[0].index===1 && twoconbine[1].index===2){
+      feature.value = ["章魚", url+"PC/genz_workplace_quiz_pic07_0110_octopus_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0210_octopus_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0110_octopus_padmob.jpg"]
+    }else if(twoconbine[0].index===1 && twoconbine[1].index===3){
+      feature.value = ["貓頭鷹", url+"PC/genz_workplace_quiz_pic07_0104_owl_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0204_owl_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0104_owl_padmob.jpg"]
+    }else if(twoconbine[0].index===1 && twoconbine[1].index===4){
+      feature.value = ["烏龜", url+"PC/genz_workplace_quiz_pic07_0107_turtle_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0207_turtle_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0107_turtle_padmob.jpg"]
+    }else if(twoconbine[0].index===2 && twoconbine[1].index===3){
+      feature.value = ["貓頭鷹", url+"PC/genz_workplace_quiz_pic07_0104_owl_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0204_owl_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0104_owl_padmob.jpg"]
+    }else if(twoconbine[0].index===2 && twoconbine[1].index===4){
+      feature.value = ["大象", url+"PC/genz_workplace_quiz_pic07_0105_elephant_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0205_elephant_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0105_elephant_padmob.jpg"]
+    }else if(twoconbine[0].index===3 && twoconbine[1].index===4){
+      feature.value = ["熊", url+"PC/genz_workplace_quiz_pic07_0109_bear_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0209_bear_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0109_bear_padmob.jpg"]
+    }
+  }else if(condition3()===true){
+    if(maxIndex.value===0){
+      feature.value = ["貓", url+"PC/genz_workplace_quiz_pic07_0101_cat_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0201_cat_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0112_cat_pad.mobjpg"]
+    }else if(maxIndex.value===1){
+      feature.value = ["穿山甲", url+"PC/genz_workplace_quiz_pic07_0102_pangolin_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0202_pangolin_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0102_pangolin_padmob.jpg"]
+    }else if(maxIndex.value===2){
+      feature.value = ["變色龍", url+"PC/genz_workplace_quiz_pic07_0103_chameleon_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0203_chameleon_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0103_chameleon_padmob.jpg"]
+    }else if(maxIndex.value===3){
+      feature.value = ["貓頭鷹", url+"PC/genz_workplace_quiz_pic07_0104_owl_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0204_owl_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0104_owl_padmob.jpg"]
+    }else if(maxIndex.value===4){
+      feature.value = ["大象", url+"PC/genz_workplace_quiz_pic07_0105_elephant_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0205_elephant_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0105_elephant_padmob.jpg"]
+    }
+
+  }else{
+    feature.value = ["樹懶", url+"PC/genz_workplace_quiz_pic07_0113_sloth_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0213_sloth_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0113_sloth_padmob.jpg"]
+   }
+
+  
+}
+
+
+//實作下載
+
+function downloadimg(imgurl: string, filename: string = 'image.jpg'){
+   fetch(imgurl)
+    .then(res => res.blob())           // 取得圖片 blob
+    .then(blob => {
+      const url = URL.createObjectURL(blob); // 產生臨時 URL
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;           // 下載檔名
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);        // 釋放記憶體
+    })
+    .catch(err => console.error(err));
+}
+
+
+
+
+//實作分享
+function share(){
+  if (navigator.share) {
+    navigator.share({
+      title: '我的職場動物測驗結果',
+      text: `我在測驗中的結果是 ${feature.value[0]}！快來試試看吧！`,
+      url: window.location.href, // 分享當前頁面
+    })
+    .then(() => console.log('分享成功'))
+    .catch((err) => console.error('分享失敗', err));
+  } else {
+    alert('此裝置不支援分享功能，請手動複製連結');
+  }
+}
+
+
+//裝置判斷
+
+const windowWidth = ref(window.innerWidth)
+const device = ref()
+function updateWidth() {
+  windowWidth.value = window.innerWidth
+  if (windowWidth.value>=1280){
+    device.value="pc"
+  }else if(windowWidth.value>=768){
+    device.value="pad"
+}
+  else{
+    device.value="mob"
+     
+  } 
+}
+
+onMounted(() => {
+  window.addEventListener('resize', updateWidth)
+  updateWidth()
+})
+
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', updateWidth)
+})
+
+
+
+
+
+
+
+
+</script>
+
+<template>
+  <div class="firstpage" v-if="showcounter === -1">
+    <div class="container1"> 
+      <div class="title">Z世代都怎麼想?</div>
+      <div class="subtitle">測測看你在職場裡是哪種動物</div>
+      <picture>
+        <source media="(max-width: 414px)" :srcset="url+'MOB/genz_workplace_quiz_pic01_02motion_mob.gif'" />
+        <source media="(max-width: 768px)" :srcset="url+'PAD/genz_workplace_quiz_pic01_02motion_pad.gif'" />
+        <img :src="url+'PC/genz_workplace_quiz_pic01_02motion_pc.gif'" alt="mainpicture" class="mainpicture"/> 
+      </picture>
+      <div class="intro">自由、自主與彈性——Z世代帶來新的職場關鍵字。透過這份測驗，你將探索自己的工作價值觀與特質，發現自己是哪種職場動物，找到專屬的生存模式。</div>
+      <button class="start-btn" @click="showcounter=0">點擊測驗</button>
+    </div>
+  </div>
+ 
+  <!--<button class="start-btn" @click="showcounter=0" v-if="showcounter === -1">點擊測驗</button>-->
+
+  <Questions
+    v-if="showcounter < data.length && showcounter >= 0"
+    :questionData="data[showcounter]"
+    @select="handleSelect"
+  />
+
+
+
+  <finalquestion
+    v-if="showcounter === 24"
+    @select="handleSelect"
+  />
+
+  
+  <div class="result" v-show="showcounter === 25 && windowWidth>1280">
+    <div class="result-title">你的職場命定動物是...</div>
+    <div class="result-pic">
+      <img :src="feature[1]" alt="feature" class="feature-pic"/>
+      <div class="chart-wrapper"  v-show = "showcounter === 25" >
+        <canvas ref="chartRef" class="chart" ></canvas>
+      </div>
+    </div>
+    <div class="buttonrow">
+      <button class="download-btn" @click="downloadimg(feature[2])">下載圖表</button> 
+      <button class="share-btn" @click="share">分享結果</button>
+      <button class="restart-btn" @click="showcounter=-1; answersScores=[]; chartdata=[]; noromalizechartdata=[]; feature=[]; maxIndex=null; twoconbine.length=0; createRadarChart([])">重新測驗</button>
+    </div>
+    <div class="sharelink"> 
+       <button class="facebookshare">facebook</button>
+       <button>line</button>
+       <button>twitter</button>
+    </div>
+  </div>
+
+ 
+
+  <div class="result" v-show="showcounter === 25 && windowWidth<=1280">
+      <div class="result-title">你的五大工作觀解析</div>
+      <div class="chart-wrapper"  v-show="showcounter === 25" >
+          <canvas ref="chartRefmob" class="chart" ></canvas>
+      </div>
+      <div class="result-pic">
+        <img :src="feature[3]" alt="feature" class="feature-pic"/>
+      </div>
+      <div class="imgsavetext">長按上方圖片即可儲存<br/>分享給朋友測測看，誰跟你最合拍！</div>
+      <div class="buttonrow">
+        <button class="share-btn" @click="share">分享測驗</button>
+        <button class="restart-btn" @click="showcounter=-1; answersScores=[]; chartdata=[]; noromalizechartdata=[]; feature=[]; maxIndex=null; twoconbine.length=0; createRadarChart([])">再玩一次</button>
+      </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+  <card :feature=feature[0] :device=device v-if="showcounter === 25"></card>
+
+
+
+
+
+
+
+
+
+
+  <div>{{ feature[0] }}</div>
+
+  
+
+
+
+
+
+</template>
+

@@ -1,0 +1,314 @@
+
+.readmore{
+  width: 100%;
+  background-color:#FCCE42 ;
+  margin: 0 auto;
+  text-align: center;
+  padding-top:40px;
+  padding-bottom: 80px;
+  
+}
+
+
+
+@media(max-width:767px){
+.readmore{
+  width: 100%;
+  height:auto;
+ 
+  }
+}
+
+@media(max-width:414px){
+.readmore{
+  width: 100%;
+  height: auto;
+ 
+  }
+}
+
+
+
+
+
+
+
+
+.topicread{
+  height: auto;
+  font-family: Noto Sans TC;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 42px;
+  line-height: 56px;
+  letter-spacing: 0%;
+  width: 100%;
+  display: inline-block;
+  padding-top:20px;
+  padding-bottom: 20px;
+}
+
+
+
+
+@media(max-width:768px){
+  .topicread{
+    height: 46px;
+    width: 362px;
+  }
+}
+
+
+@media(max-width:414px){
+  .topicread{
+    height: 46px;
+    width: 280px;
+  }
+}
+
+
+
+
+
+
+
+
+.card{
+  display: block;
+  position: relative;
+  border-radius: 8px;
+  width:220px;
+  height:auto;
+  display:flex;
+  flex-direction: column;
+  text-decoration: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.swiper-slide{
+  width:220px;
+}
+
+
+.cardimg{
+  width:220px;
+  height: 282px;
+}
+
+
+
+.swiper{
+  max-width:1120px ;
+}
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:1279px){
+  .card{
+    width:250px;
+    height:500px;
+  }
+   .photofilter{
+    width: 250px;
+    height: 171px;
+  }
+  .swiper{
+    max-width: 600px;
+  }
+
+  
+}
+
+
+@media(max-width:768px){
+  .card{
+    width:100%;
+    height:auto;
+    padding-top: 30px
+  }
+  .photofilter{
+    width: 100%;
+    height: auto;
+  }
+
+
+
+}
+
+@media(max-width:414px){
+  .card{
+    width:100%;
+    height:auto;
+  }
+  .photofilter{
+    width: 100%;
+    height: auto;
+  }
+
+  
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.readmorebutton{
+  position: relative;
+  cursor: pointer;
+  width: 158px;
+  height: 45px;
+  border: none;
+  font-family: Noto Sans TC;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 20px;
+  line-height: 32px;
+  letter-spacing: 0%;
+  background-color: white;
+  color:black;
+}
+
+
+.readmorecontainer{
+  bottom: 0;
+
+  width: 158px;
+  height: 50px;
+  align-items: flex-start;
+}
+
+@media(max-width:768px){
+  .readmorebutton{   
+    width: 158px;
+    height: 45px;
+    bottom: 0;  
+    font-family: Noto Sans TC;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 18px;
+    line-height: 32px;
+    letter-spacing: 0%;
+    color: black;
+  
+  }
+}
+
+@media(max-width:414px){
+  .readmorebutton{   
+    width: 158px;
+    height: 45px;
+    bottom: 0;   
+  }
+}
+
+
+.readmorearrow{
+  width: 36.5px;
+  height: 6.5px;
+}
+
+
+
+
+
+
+
+
+
+
+
+.photoward{
+  width:152px;
+  height:46px;
+  font-family: Noto Sans TC;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 28px;
+  line-height: 30px;
+  letter-spacing: 0%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color:rgba(255,255,255,0.65) ;
+}
+
+
+
+
+
+
+@media(max-width:768px){
+  .photoward{
+    width:100%;
+    max-width:152px;
+    height:auto;
+    line-clamp: 2;
+    white-space: normal;     /* 允許換行 */
+    text-align: left;
+    padding:5px 0px;
+        
+  }
+
+
+
+}@media(max-width:414px){
+  .photoward{
+    width:100%;
+    height:auto;
+    
+    line-clamp: 2;
+    white-space: normal;     /* 允許換行 */
+    text-align: left;
+        
+  }
+}
+
+
+
+.hashtag{
+  font-family: Noto Sans TC;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 20px;
+  line-height: 32px;
+  letter-spacing: 0%;
+  padding-top:10px
+}
+
+
+.description{
+  font-family: Noto Sans TC;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0%;
+  max-width:180px; 
+  text-align: start;
+}

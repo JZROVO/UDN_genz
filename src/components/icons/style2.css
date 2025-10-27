@@ -1,0 +1,97 @@
+.background{
+    background-color: #6BCCE2;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.mainquestion{
+    justify-content: center;
+    text-align: center;
+}
+
+
+
+
+
+
+
+
+
+
+.subquestion {
+    font-family: Noto Sans TC;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 20px;
+    line-height: 25px;
+    letter-spacing: 0%;
+    text-align: center;
+
+}
+
+.questionpic{
+    max-width: 660px;
+    height: auto;
+}
+
+
+@media (max-width: 768px) {
+    .questionpic{
+        max-width: 382px;
+        height: 300px;
+    } 
+}
+
+
+.answermain{
+    font-family: Noto Sans TC;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 20px;
+    line-height: 32px;
+    letter-spacing: 0%;
+    left:18px;
+    position: relative;
+    
+}
+
+@media (max-width: 768px) {
+    .answermain{
+        justify-content: center;
+        text-align: center;
+        left:18px;
+        position: relative;
+    } 
+}
+
+
+
+.answersub{
+    font-family: Noto Sans TC;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 18px;
+    line-height: 32px;
+    letter-spacing: 0%;
+    left:18px;
+    position: relative;
+}
+
+@media (max-width: 768px) {
+    .answersub{
+        justify-content: center;
+        text-align: center;
+        left:18px;
+        position: relative;
+    } 
+}

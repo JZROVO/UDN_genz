@@ -1,0 +1,395 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    
+}
+button {
+  appearance: none;        /* 移除系統樣式 */
+  -webkit-appearance: none; /* Safari */
+  background: none;        /* 移除背景 */
+  border: none;            /* 移除邊框 */
+  color: inherit;          /* 使用自己的文字顏色 */
+  font: inherit;           /* 使用父元素字體 */
+  outline: none;           /* 移除 focus 外框（可選） */
+  cursor: pointer;         /* 改成手指指標 */
+}
+
+body{
+    margin-top:-18px;
+}
+.firstpage{
+    background-color: #FCCE42;
+    min-height: 100dvh;
+    height: auto;
+    box-sizing: border-box;
+    position: relative;
+    
+}
+
+
+.container1{
+    padding-top:60px;  /* 從這裡移除 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* 水平置中 */
+    align-items: center;     /* 垂直置中 */
+}
+
+@media (max-width: 768px) {
+    .container1{
+        padding-top:40px;
+
+    }
+}
+
+
+
+.title{
+    font-family: Dela Gothic One;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 70px;
+    line-height: 100px;
+    letter-spacing: 10%;
+    text-align: center;
+    text-shadow: 5px 5px 0 rgb(255, 255, 255);
+}
+
+
+
+@media (max-width: 414px) {
+    .title{
+        font-style: Regular;
+        font-size: 40px;
+        line-height: 45px;
+        padding:0 20px;
+        box-sizing: border-box;
+        width:100%;
+    }
+}
+
+
+
+
+
+@media (max-width: 320px) {
+    .title{
+        letter-spacing: 0%;  
+    }
+}
+
+
+.subtitle{
+    font-family: Noto Sans TC;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 35px;
+    line-height: 40px;
+    letter-spacing: 0%;
+    text-align: center;
+}
+
+
+
+@media (max-width: 414px) {
+    .subtitle{
+        font-size: 20px;
+        line-height: 28px;
+        padding:0 20px;
+        box-sizing: border-box;
+        width:100%;
+    }
+}
+
+
+
+@media (max-width: 320px) {
+    .subtitle{
+        font-weight: 500;
+        font-style: Medium;
+        font-size: 20px;
+        line-height: 28px;
+        
+
+    }
+}
+
+
+
+
+
+
+
+
+
+
+.mainpicture{
+    max-width: 1134.6px;
+    height: auto;
+    padding-top:40px;
+    width:100%;
+    background-image: url('https://vip.udn.com/newmedia/genz_workplace_quiz/img/PC/genz_workplace_quiz_pic01_02preview_pc.jpg');
+    background-size: cover;
+    background-position: center  40px;
+    
+}
+
+@media (max-width: 768px) {
+    .mainpicture{
+        max-width: 768px;
+        background-image: url('https://vip.udn.com/newmedia/genz_workplace_quiz/img/PAD/genz_workplace_quiz_pic01_02preview_pad.jpg')
+         
+    }
+}
+
+
+
+@media (max-width: 414px) {
+    .mainpicture{
+        background-image: url('https://vip.udn.com/newmedia/genz_workplace_quiz/img/MOB/genz_workplace_quiz_pic01_02preview_mob.jpg')
+         
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.intro{
+    font-family: Noto Sans TC;
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 15px;
+    line-height: 25px;
+    letter-spacing: 0%;
+    max-width: 620px;
+    padding-top:20px;
+}
+
+
+@media (max-width: 768px) {
+    .intro{
+        padding:20px 20px;
+        box-sizing: border-box;
+        width:100%;
+    }
+}
+
+
+
+
+
+.start-btn{
+    margin-top:40px;
+    width: 210px;
+    height: 60px;
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 25px;
+    font-family: Noto Sans TC;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 28px;
+    line-height: 46px;
+    letter-spacing: 0%;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 1) ;
+}
+
+
+.start-btn:hover{
+    background-color: #000000;
+    color: white;
+    box-shadow: 0 0 0;
+}
+
+
+
+
+
+.chart-wrapper {
+    width: 185px;
+    height: 132px;
+    position: absolute;
+    top:436px;
+    left:436px;
+    
+    z-index:2000
+}
+
+
+
+
+@media (max-width: 1280px) {
+    .chart-wrapper{
+        top:0px;
+        left:0px;
+        position:relative
+    }
+}
+
+
+
+.result{
+    position: relative;
+    background-color:#FCCE42 ;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* 水平置中 */
+    align-items: center;     /* 垂直置中 */
+    width: 100%;
+    height: auto;
+    
+
+}
+
+.result-title{
+    font-family: Noto Sans TC;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 42px;
+    line-height: 56px;
+    letter-spacing: 0%;
+    text-align: center;
+    padding-top:60px;
+
+
+}
+
+
+
+
+@media (max-width: 768px) {
+    .result-title{
+        font-size: 28px;
+        line-height: 46px;
+
+    
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.result-pic{
+    max-width: 1280px;
+    position: relative;
+}
+
+
+
+.feature-pic{
+    width:1280px;
+    height:auto;
+    object-fit: cover;
+    z-index:10;
+    
+}
+
+
+
+@media (max-width: 1280px) {
+    .feature-pic{
+        max-width:414px;
+        width:100%;
+        height:auto;
+        object-fit: cover;
+        z-index:10;
+    
+    }
+}
+
+
+
+
+
+.imgsavetext{
+    font-family: Noto Sans TC;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 20px;
+    line-height: 32px;
+    letter-spacing: 0%;
+    width:362px;
+
+}
+
+
+
+
+
+
+
+
+.buttonrow{
+    display: flex;
+    flex-direction: row;
+    justify-content: center; /* 水平置中 */
+    align-items: center;     /* 垂直置中 */
+    gap:54px;
+    margin-top:40px ;
+    padding-bottom:20px ;
+}
+
+
+
+
+@media (max-width: 414px) {
+    .buttonrow{
+        flex-direction: column;
+        justify-content: center; /* 水平置中 */
+        align-items: center;     /* 垂直置中 */
+        gap:20px;
+        
+    }
+}
+
+
+
+
+
+.download-btn, .share-btn, .restart-btn{
+    width: 210px;
+    height: 60px;
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 25px;
+    font-family: Noto Sans TC;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 28px;
+    line-height: 46px;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 1) ;
+}
+
+.download-btn:hover, .share-btn:hover, .restart-btn:hover{
+    background-color: #000000;
+    color: white;
+    box-shadow: 0 0 0;
+}

@@ -1,0 +1,281 @@
+button {
+  appearance: none;        /* 移除系統樣式 */
+  -webkit-appearance: none; /* Safari */
+  background: none;        /* 移除背景 */
+  border: none;            /* 移除邊框 */
+  color: inherit;          /* 使用自己的文字顏色 */
+  font: inherit;           /* 使用父元素字體 */
+  outline: none;           /* 移除 focus 外框（可選） */
+  cursor: pointer;         /* 改成手指指標 */
+}
+
+
+
+.background {
+    background-color: #FCCE42;
+    min-height: 100dvh; 
+    height: 100%;
+    padding-bottom: 40px;
+    position: relative; 
+}
+
+.filter{
+    background-color: rgba(187, 131, 2, 0.9); /* 半透明 */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;   
+    
+
+}
+
+
+.filterpicarea{
+   
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 101; /* 圖片蓋在遮罩上 */
+}   
+
+.filterpic{
+    max-width: 664px;
+    height: auto;
+    cursor: pointer;   
+    
+}
+
+@media (max-width: 768px) {
+  .filterpicarea {
+    width: 100%;
+    left: 0;
+    transform: translateY(-50%); /* 只垂直置中 */
+  }
+
+  .filterpic {
+    width: 100%;
+    height: auto;
+    max-width: none; /* 取消原本最大寬度限制 */
+  }
+}
+
+.progessbar{
+    position:relative;
+    max-width: 620px;
+    left:50%;
+    padding-top:60px;
+    padding-bottom: 40px;
+    transform: translateX(-50%);
+  
+}
+
+
+.progessbar img{
+    width: 100%;
+    height: auto;
+}   
+
+@media (max-width: 768px) {
+    .progessbar{
+        max-width: 362px;
+       
+    } 
+}
+
+
+@media (max-width: 414px) {
+    .progessbar{
+        padding-top:40px;
+       
+    } 
+}
+
+
+
+
+
+
+
+
+
+
+.question{
+    width: 100%;
+    height: auto;
+    position: relative;
+}
+
+
+
+
+
+.questionpic{
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+
+@media (max-width: 768px) {
+    .questionpic{
+        max-width: 382px;
+        height: 300px;
+    } 
+}
+
+
+
+
+
+
+.questiontext{
+    font-family: Noto Sans TC;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 28px;
+    line-height: 46px;
+    letter-spacing: 0%;
+    max-width: 469px;
+    left: 50%;
+    top:50%;
+    transform: translate(-50%,-50%);
+    position: absolute;
+    
+}
+
+
+
+@media (max-width: 768px) {
+    .questiontext{
+        max-width: 302px;
+        width:100%;
+        font-family: Noto Sans TC;
+        font-weight: 500;
+        font-style: Medium;
+        font-size: 21px;
+        line-height: 30px;
+
+    } 
+}
+
+
+.questiondiscription{
+    text-align: left;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.answers{
+    max-width: 620px;
+    height: auto;   
+    left: 50%;
+    position: relative;
+    transform: translateX(-50%);
+    gap:10px;
+    display: flex;
+    flex-direction: column;
+    padding-top:18px
+    
+}
+
+
+
+
+
+
+
+
+
+
+.answerbtn{
+    width: 100%;
+    height: 48px;
+    opacity: 1;
+    gap: 20px;
+    border-radius: 10px;
+    border: none;       /* 移除邊框 */
+    background: white;   
+    outline: none;      /* 移除點擊時的外框 */
+    cursor: pointer;
+    text-align: left;
+}
+
+
+
+@media (max-width: 768px) {
+    .answerbtn{
+        width: 100%;
+        height: auto;
+        min-height: 48px;
+       
+       
+
+    } 
+}
+
+
+
+
+.answertext{
+    width: 100%;
+    max-width:620px;
+    height: auto;
+    position: relative;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 18px;
+    line-height: 32px;
+    letter-spacing: 0%;
+    position: relative;
+    left:18px;
+
+}
+
+
+
+
+
+
+@media (max-width: 768px) {
+    .answers{
+        max-width: 362px;
+        gap:20px
+    } 
+}
+
+
+@media (max-width: 768px) {
+    .answertext{    
+        max-width: 340px;
+        
+    } 
+}
+
+
+
+
+
+.answerbtn:hover{
+    background: black;
+    color:white
+}
+   
