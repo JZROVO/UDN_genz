@@ -950,8 +950,6 @@ onBeforeUnmount(() => {
     @select="handleSelect"
   />
 
-
-
   <finalquestion
     v-if="showcounter === 24"
     @select="handleSelect"

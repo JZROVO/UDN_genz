@@ -175,7 +175,6 @@ function sorting(cardData, feature) {
 function getSlidesPerView() {
   if (props.device=='pc') return 4 // PC
   else if (props.device=='pad' ){
-  console.log("假螢幕")
   return 2    
   }
   else{
