@@ -65,7 +65,7 @@ const isHover = ref(false)
 <template>
  <div class="background" :style="{backgroundColor: questionData.bgc}">
   <div class="filter" v-if="filterclick" @click="hidefilter" :style="{backgroundColor: questionData.filterbgc}">
-    <div class="filterpicarea" v-if="questionData.filter || questionData.filtermob"    >
+    <div class="filterpicarea" v-if="questionData.filter || questionData.filtermob" >
       <picture @mouseenter="isHover = true" @mouseleave="isHover = false">
         <source media="(max-width: 768px)" :srcset="questionData.filtermob" />
         <img :src="isHover ? questionData.filterhover : questionData.filter" alt="filterpic"  class="filterpic"/>

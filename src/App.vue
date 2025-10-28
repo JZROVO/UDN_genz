@@ -15,7 +15,7 @@ import card from './components/icons/card.vue';
 
 
 
-const url = "https://vip.udn.com/newmedia/genz_workplace_quiz/img/"
+const url = "https://vip.udn.com/newmedia/2025/genz_workplace_quiz/img/"
 
 
 

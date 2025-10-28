@@ -46,14 +46,14 @@ onBeforeUnmount(() => {
  <div class="background">
   <div class="progessbar">
     <picture>
-      <source media="(max-width: 768px)" src="https://vip.udn.com/newmedia/genz_workplace_quiz/img/PAD/genz_workplace_quiz_bar_24_padmob.png" />
-      <img src="https://vip.udn.com/newmedia/genz_workplace_quiz/img/PC/genz_workplace_quiz_bar_24_pc.png" alt="progessbar" />
+      <source media="(max-width: 768px)" src="https://vip.udn.com/newmedia/2025/genz_workplace_quiz/img/PAD/genz_workplace_quiz_bar_24_padmob.png" />
+      <img src="https://vip.udn.com/newmedia/2025/genz_workplace_quiz/img/PC/genz_workplace_quiz_bar_24_pc.png" alt="progessbar" />
     </picture>
   </div>
   <div class ="question">
     <picture>
-      <source media="(max-width: 768px)" srcset="https://vip.udn.com/newmedia/genz_workplace_quiz/img/PAD/genz_workplace_quiz_pic06_02_padmob.png" />
-      <img src="https://vip.udn.com/newmedia/genz_workplace_quiz/img/PC/genz_workplace_quiz_pic06_02_pc.png" alt="question" class="questionpic" />
+      <source media="(max-width: 768px)" srcset="https://vip.udn.com/newmedia/2025/genz_workplace_quiz/img/PAD/genz_workplace_quiz_pic06_02_padmob.png" />
+      <img src="https://vip.udn.com/newmedia/2025/genz_workplace_quiz/img/PC/genz_workplace_quiz_pic06_02_pc.png" alt="question" class="questionpic" />
     </picture>
     <div class="questiontext">
       <div class="mainquestion">請問你的年齡層為？</div>

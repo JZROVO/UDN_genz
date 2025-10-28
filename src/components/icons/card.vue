@@ -8,7 +8,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 
 const modules = [Navigation];
-const baseUrl = "https://vip.udn.com/newmedia/genz_workplace_quiz/img/";
+const baseUrl = "https://vip.udn.com/newmedia/2025/genz_workplace_quiz/img/";
 const props = defineProps({
   device:String,
   feature:String
