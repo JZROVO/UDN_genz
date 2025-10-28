@@ -997,18 +997,19 @@ onBeforeUnmount(() => {
       </div>
       <div class="imgsavetext">長按上方圖片即可儲存<br/>分享給朋友測測看，誰跟你最合拍！</div>
       <div class="buttonrow">
-        <button class="share-btn" @click="share">分享測驗</button>
-        <div class="sharelink" v-if="sharebutton"> 
-          <a :href="shareURL_fb" target="_blank" rel="noopener noreferrer">
-            <img :src="url+'FB-f-Logo.png'" alt="Facebook" class="facebookicon"/>
-          </a>
-          <a :href="shareURL_line" target="_blank" rel="noopener noreferrer">
-            <img :src="url+'line.png'" alt="Facebook" class="facebookicon"/>
-          </a>
-          <a :href="shareURL_twitter" target="_blank" rel="noopener noreferrer">
-            <img :src="url+'xlogo.png'" alt="Facebook" class="facebookicon"/>
-          </a>
-          
+        <div class="sharecontainer">
+          <button class="share-btn" @click="share">分享測驗</button>        
+          <div class="sharelink" :style="{ visibility: sharebutton ?  'visible' : 'hidden' }" > 
+            <a :href="shareURL_fb" target="_blank" rel="noopener noreferrer">
+              <img :src="url+'FB-f-Logo.png'" alt="Facebook" class="facebookicon"/>
+            </a>
+            <a :href="shareURL_line" target="_blank" rel="noopener noreferrer">
+              <img :src="url+'line.png'" alt="Facebook" class="facebookicon"/>
+            </a>
+            <a :href="shareURL_twitter" target="_blank" rel="noopener noreferrer">
+              <img :src="url+'xlogo.png'" alt="Facebook" class="facebookicon"/>
+            </a>
+          </div>  
         </div>
         <button class="restart-btn" @click="showcounter=-1; answersScores=[]; chartdata=[]; noromalizechartdata=[]; feature=[]; maxIndex=null; twoconbine.length=0; createRadarChart([])">再玩一次</button>
       </div>
