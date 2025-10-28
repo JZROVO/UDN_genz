@@ -1017,31 +1017,12 @@ onBeforeUnmount(() => {
 
 
 
-
-
-
-
-
-
-
-
   <card :feature=feature[0] :device=device v-if="showcounter === 25"></card>
-
-
-
-
-
-
-
-
 
 
   <div>{{ feature[0] }}</div>
 
   
-
-
-
 
 
 </template>
