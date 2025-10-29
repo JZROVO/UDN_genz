@@ -89,9 +89,10 @@ const isHover = ref(false)
   </div> 
   <div class="answers"> 
     <button 
-      v-for="option in questionData.options" 
+      v-for="(option, index) in questionData.options" 
       :key="option.id" 
       class="answerbtn"
+      :id="questionData.id + '-' + String.fromCharCode(97 + index)"
       @click="selectAnswer(option.score)"  
     >
       <div class="answertext">{{ option.text }}</div>
