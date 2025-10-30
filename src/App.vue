@@ -37,7 +37,7 @@ const data=[
     progressbarpad: url + 'PAD/genz_workplace_quiz_bar_01_padmob.png',
     filter: url+'PC/genz_workplace_quiz_pic02_01_pc.png',
     filterhover: url+'PC/genz_workplace_quiz_pic02_0102_pc.png',
-    filtermob: './assets/filter2mob.png',
+    filtermob: url+'MOB/genz_workplace_quiz_pic02_01_mob.png',
     filtermobhover:'./assets/filter2mobhover.png',
     filterbgc:"rgba(228, 171, 41, 0.9)",
     bgc: '#FCCE42',
@@ -125,7 +125,7 @@ const data=[
     progressbarpad: url + 'PAD/genz_workplace_quiz_bar_06_padmob.png',
     filter: url+'PC/genz_workplace_quiz_pic03_01_pc.png',
     filterhover: url+'PC/genz_workplace_quiz_pic03_0102_pc.png',
-    filtermob: './assets/filter2mob.png',
+    filtermob: url+'MOB/genz_workplace_quiz_pic03_01_mob.png',
     filtermobhover:'./assets/filter2mobhover.png',
     filterbgc:"rgba(234, 122, 176, 0.9)",
     bgc: '#EA86B6',
@@ -219,7 +219,7 @@ const data=[
     progressbarpad:url + 'PAD/genz_workplace_quiz_bar_11_padmob.png',
     filter: url+'PC/genz_workplace_quiz_pic04_01_pc.png',
     filterhover: url+'PC/genz_workplace_quiz_pic04_0102_pc.png',
-    filtermob: './assets/filter2mob.png',
+    filtermob: url+'MOB/genz_workplace_quiz_pic04_01_mob.png',
     filterbgc:"rgba(110,199,86,0.9)",
     bgc: '#79D95D',
   }
@@ -313,7 +313,7 @@ const data=[
     progressbarpad:url + 'PAD/genz_workplace_quiz_bar_16_padmob.png',
     filter: url+'PC/genz_workplace_quiz_pic05_01_pc.png',
     filterhover: url+'PC/genz_workplace_quiz_pic05_0102_pc.png',
-    filtermob: './assets/filter2mob.png',
+    filtermob: url+'MOB/genz_workplace_quiz_pic05_01_mob.png',
     filterbgc:"rgba(227,120,93,0.9)",
     bgc: '#FF7F5F',
   },
@@ -405,7 +405,7 @@ const data=[
     progressbarpad:url + 'PAD/genz_workplace_quiz_bar_21_padmob.png',
     filter: url+'PC/genz_workplace_quiz_pic06_01_pc.png',
     filterhover: url+'PC/genz_workplace_quiz_pic06_0102_pc.png',
-    filtermob: './assets/filter2mob.png',
+    filtermob: url+'MOB/genz_workplace_quiz_pic05_01_mob.png',
     filterbgc:"rgba(68,185,211,0.9)",
     bgc: '#6BCCE2',
   },
@@ -810,7 +810,7 @@ function seperate(){
     feature.value = ["獅子", url+"PC/genz_workplace_quiz_pic07_0111_lion_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0211_lion_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0111_lion_padmob.jpg"];
   }else if(condition2()===true){
     if (twoconbine[0].index===0 && twoconbine[1].index===1){
-      feature.value = ["貓", url+"PC/genz_workplace_quiz_pic07_0101_cat_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0201_cat_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0112_cat_padmob.jpg"]
+      feature.value = ["貓", url+"PC/genz_workplace_quiz_pic07_0101_cat_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0201_cat_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0102_cat_padmob.jpg"]
     }else if(twoconbine[0].index===0 && twoconbine[1].index===2){
       feature.value = ["狐狸", url+"PC/genz_workplace_quiz_pic07_0106_fox_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0206_fox_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0106_fox_padmob.jpg"]
     }else if(twoconbine[0].index===0 && twoconbine[1].index===3){
@@ -832,7 +832,7 @@ function seperate(){
     }
   }else if(condition3()===true){
     if(maxIndex.value===0){
-      feature.value = ["貓", url+"PC/genz_workplace_quiz_pic07_0101_cat_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0201_cat_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0112_cat_pad.mobjpg"]
+      feature.value = ["貓", url+"PC/genz_workplace_quiz_pic07_0101_cat_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0201_cat_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0102_cat_pad.mobjpg"]
     }else if(maxIndex.value===1){
       feature.value = ["穿山甲", url+"PC/genz_workplace_quiz_pic07_0102_pangolin_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0202_pangolin_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0102_pangolin_padmob.jpg"]
     }else if(maxIndex.value===2){

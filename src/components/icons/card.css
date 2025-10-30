@@ -1,4 +1,5 @@
 
+
 .readmore{
   width: 100%;
   background-color:#FCCE42 ;
@@ -87,7 +88,9 @@
 }
 
 .swiper-slide{
-  width:220px;
+  
+  display: flex !important;
+  justify-content: center !important;
 }
 
 
@@ -105,9 +108,19 @@
 
 
 
+.swiper-container-wrap {
+  position: relative;
+  width: 100%; /* 或固定寬度，例如 1200px */
+  max-width: 1200px; /* 最大寬度 */
+  margin: 0 auto; /* 水平置中 */
+}
 
 
-
+@media(max-width:1279px){
+  .swiper-container-wrap{
+    max-width: 600px;
+  }
+}
 
 
 

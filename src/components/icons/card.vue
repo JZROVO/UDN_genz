@@ -186,6 +186,23 @@ function getSlidesPerView() {
 
 
 
+
+
+//swiper控制
+
+/*
+onMounted(async () => {
+  await nextTick()
+  const swiper = swiperRef.value?.swiper
+  if (swiper) {
+    swiper.params.navigation.prevEl = '.swiper-button-prev'
+    swiper.params.navigation.nextEl = '.swiper-button-next'
+    swiper.navigation.init()
+    swiper.navigation.update()
+  }
+})
+*/
+
 watch(() => props.device, () => {
   windowWidth.value = window.innerWidth;
 })
@@ -209,15 +226,25 @@ onBeforeUnmount(() => {
 
 <template>
   <section class ="readmore">
-    <div class="topicread">看看其他隊友</div> 
+    <div class="topicread">看看其他隊友</div>
+      <div class="swiper-container-wrap">
+        <div class="custom-button-prev">
+          <button class="swiper-button-prev"></button>
+        </div>
+        <div class="custom-button-next">
+          <button class="swiper-button-next"></button>
+        </div>
         <Swiper v-if="cardData && cardData.length > 0"
             :modules="modules"
-            :space-between="10"
+            :space-between="0"
             :loop="false"
             :slides-per-view="getSlidesPerView()"
             ref="swiperRef"
             class="swiper"
-            :navigation="true as any"
+            :navigation="{
+              nextEl: '.swiper-button-next',
+              prevEl: '.swiper-button-prev'
+            } as any"
         >
             <SwiperSlide v-for="(item, index) in showdata" :key="index"  class="swiper-slide" >
                 <div class="card">
@@ -230,10 +257,13 @@ onBeforeUnmount(() => {
                   
                 </div>
                 
+                
             </SwiperSlide>    
+          
+           
             
         </Swiper>
-        
+      </div> 
         
   </section>  
 
@@ -263,18 +293,19 @@ onBeforeUnmount(() => {
 .swiper-button-prev {
   background: url('https://vip.udn.com/newmedia/genz_workplace_quiz/img/click_left_logo.svg') no-repeat center;
   background-size: contain;
-  width: 40px;
-  height: 40px;
-  left:0px;
+  width: 70px;
+  height: 70px;
+  left: 0px;
   
 }
 
 .swiper-button-next {
   background: url('https://vip.udn.com/newmedia/genz_workplace_quiz/img/click_right_logo.svg') no-repeat center;
   background-size: contain;
-  width: 40px;
-  height: 40px;
-  right:30px;
+  width: 70px;
+  height: 70px;
+  right: 0px;
+  
 
 }
 
@@ -283,13 +314,14 @@ onBeforeUnmount(() => {
   .swiper-button-next {
     width: 50px;
     height: 50px;
-    top:130px
+    top:200px
+    
   }
 
    .swiper-button-prev {
     width: 50px;
     height: 50px;
-    top:130px
+    top:200px
   }
 
 }
