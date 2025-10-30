@@ -189,6 +189,24 @@ function getSlidesPerView() {
 
 
 //swiper控制
+const swiperRef = ref(null)
+const isBeginning = ref(true)
+const isEnd = ref(false)
+
+const onSwiperInit = (swiper) => {
+  // 初始狀態檢查
+  isBeginning.value = swiper.isBeginning
+  isEnd.value = swiper.isEnd
+}
+
+const onSlideChange = (swiper) => {
+  // 每次滑動更新狀態
+  isBeginning.value = swiper.isBeginning
+  isEnd.value = swiper.isEnd
+}
+
+
+
 
 /*
 onMounted(async () => {
@@ -228,11 +246,11 @@ onBeforeUnmount(() => {
   <section class ="readmore">
     <div class="topicread">看看其他隊友</div>
       <div class="swiper-container-wrap">
-        <div class="custom-button-prev">
-          <button class="swiper-button-prev"></button>
+        <div class="custom-button-prev"  :class="{ 'hidden': isBeginning }">
+          <button class="swiper-button-prev" ></button>
         </div>
-        <div class="custom-button-next">
-          <button class="swiper-button-next"></button>
+        <div class="custom-button-next"    :class="{ 'hidden': isEnd }">
+          <button class="swiper-button-next" ></button>
         </div>
         <Swiper v-if="cardData && cardData.length > 0"
             :modules="modules"
@@ -245,6 +263,8 @@ onBeforeUnmount(() => {
               nextEl: '.swiper-button-next',
               prevEl: '.swiper-button-prev'
             } as any"
+            @swiper="onSwiperInit"
+            @slideChange="onSlideChange"
         >
             <SwiperSlide v-for="(item, index) in showdata" :key="index"  class="swiper-slide" >
                 <div class="card">
@@ -260,6 +280,7 @@ onBeforeUnmount(() => {
                 
             </SwiperSlide>    
           
+           
            
             
         </Swiper>
