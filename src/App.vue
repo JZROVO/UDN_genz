@@ -472,14 +472,12 @@ const answersScores = ref<number[]>([])
 
 function handleSelect(score: number) {
   answersScores.value.push(score)  // 將分數存入陣列
-  console.log('目前分數陣列:', answersScores.value)
   
   // 顯示下一題
   if (showcounter.value < data.length ) {
     showcounter.value += 1
   } else {
     showcounter.value = 25
-    console.log('問卷完成')
     chartdatacul()
     noromalize()
     createRadarChart(Object.values(noromalizechartdata.value))
@@ -496,7 +494,6 @@ function chartdatacul(){
    
     chartdata.value.push(sum)
   }
-  console.log(chartdata.value)
 }
 
 const noromalizechartdata = ref<number[]>([])
@@ -508,7 +505,6 @@ function noromalize(){
     noromalizechartdata.value[i] = Math.round(chartdata.value[i] / max[i] * 100)
     
   }
-  console.log(noromalizechartdata.value)
 } 
 
 
@@ -804,7 +800,7 @@ const feature =  ref<string[]>([])
 function seperate(){
   if (Math.max(...Object.values(noromalizechartdata.value))-Math.min(...Object.values(noromalizechartdata.value)) < 15 && Math.min(...Object.values(noromalizechartdata.value))>=40  )
   {
-    console.log(Math.max(...Object.values(noromalizechartdata.value))-Math.min(...Object.values(noromalizechartdata.value)))
+    //console.log(Math.max(...Object.values(noromalizechartdata.value))-Math.min(...Object.values(noromalizechartdata.value)))
     feature.value = ["海豚", url+"PC/genz_workplace_quiz_pic07_0112_dolphin_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0212_dolphin_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0112_dolphin_padmob.jpg"];     
   }else if(condition1()===true){
     feature.value = ["獅子", url+"PC/genz_workplace_quiz_pic07_0111_lion_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0211_lion_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0111_lion_padmob.jpg"];
