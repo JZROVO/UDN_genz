@@ -193,16 +193,24 @@ const swiperRef = ref(null)
 const isBeginning = ref(true)
 const isEnd = ref(false)
 
-const onSwiperInit = (swiper) => {
-  // 初始狀態檢查
+const updateButtonState = (swiper) => {
   isBeginning.value = swiper.isBeginning
   isEnd.value = swiper.isEnd
 }
 
+const onSwiperInit = (swiper) => {
+  // 先確保 navigation 初始化完成
+  swiper.navigation.init()
+  swiper.navigation.update()
+
+  // 手動延遲一點再更新狀態（確保 Swiper 真正完成渲染）
+  setTimeout(() => {
+    updateButtonState(swiper)
+  }, 100)
+}
+
 const onSlideChange = (swiper) => {
-  // 每次滑動更新狀態
-  isBeginning.value = swiper.isBeginning
-  isEnd.value = swiper.isEnd
+  updateButtonState(swiper)
 }
 
 
@@ -229,6 +237,7 @@ watch(() => props.device, () => {
 onMounted(() => {
   window.addEventListener('resize', updateWidth)
   showdata.value = sorting(cardData,props.feature)
+  
 })
 
 

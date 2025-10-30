@@ -832,7 +832,7 @@ function seperate(){
     }
   }else if(condition3()===true){
     if(maxIndex.value===0){
-      feature.value = ["貓", url+"PC/genz_workplace_quiz_pic07_0101_cat_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0201_cat_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0102_cat_pad.mobjpg"]
+      feature.value = ["貓", url+"PC/genz_workplace_quiz_pic07_0101_cat_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0201_cat_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0102_cat_padmob.jpg"]
     }else if(maxIndex.value===1){
       feature.value = ["穿山甲", url+"PC/genz_workplace_quiz_pic07_0102_pangolin_pc.jpg", url+"PC/genz_workplace_quiz_picdownload07_0202_pangolin_pc.jpg", url+"PAD/genz_workplace_quiz_pic07_0102_pangolin_padmob.jpg"]
     }else if(maxIndex.value===2){
