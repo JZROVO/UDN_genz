@@ -16,4 +16,7 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
+  optimizeDeps: {
+    include: ['vue-scrollto'] // 👈 強制處理這個套件
+  }
 })

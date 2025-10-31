@@ -12,6 +12,31 @@ import Questions from './components/icons/questions.vue'
 import finalquestion from './components/icons/finalquestion.vue';
 import card from './components/icons/card.vue';
 
+import {
+  NmdAuthor,
+  NmdContainer,
+  NmdFooter,
+  NmdHamburger,
+  NmdHeader,
+  NmdHeaderShare,
+  NmdMenu,
+  NmdMenuItem,
+  NmdMenuGroup,
+  NmdPairGraphics,
+  NmdProgressbar,
+  NmdQuestionnaire,
+  NmdQuote,
+  NmdRoundButton,
+  NmdSeries,
+  NmdSeriesItem,
+  NmdSingleGraphics,
+  NmdShare,
+  NmdToTop,
+  NmdDigitalHeader,
+  NmdSubTextHide,
+  NmdFullReadMore,
+  NmdDigitalFooter
+} from "@udn-digital-center/common-components";
 
 
 
@@ -924,6 +949,41 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+
+   <nmd-menu>
+    <nmd-menu-item to="https://vip.udn.com/event/newmedia_genz-workplace-values">全面拆解Z世代職場新秩序</nmd-menu-item>
+    <nmd-menu-item to="https://udn.com/newmedia/office/">更多數位專題</nmd-menu-item>
+  </nmd-menu>
+
+  <nmd-header>
+    <nmd-header-share
+      :facebook="{
+        href: 'facebook-url',
+      }"
+      :line="{
+        href: 'line-url',
+        target: '_blank',
+      }"
+      :twitter="{
+        href: 'twitter-url',
+      }"
+      theme="dark"
+      twitter-icon="x"
+    ></nmd-header-share>
+    <nmd-hamburger></nmd-hamburger>
+  </nmd-header>
+
+
+
+
+
+
+
+
+
+
+
+
   <div class="firstpage" v-if="showcounter === -1">
     <div class="container1"> 
       <div class="title">Z世代都怎麼想?</div>
@@ -1016,8 +1076,52 @@ onBeforeUnmount(() => {
 
   <div>{{ feature[0] }}</div>
 
-  
 
+
+  <NmdFullReadMore v-if="showcounter === 25"
+    title="全面拆解Z世代職場新秩序"
+    content="本專題透過多位Z世代受訪者的現身故事，拆解這代年輕人對職場的全新想像。當高薪不再是成功唯一指標，他們在找的其實是什麼？"
+    href="https://vip.udn.com/vip/index"
+    :img-src="url+'MOB/genz_workplace_quiz_pic09_01_mob@2x.jpg'"
+    :pad-src="url+'PAD/genz_workplace_quiz_pic09_01_pad@2x.jpg'"
+    :pc-src="url+'PC/genz_workplace_quiz_pic09_01_pc@2x.jpg'"
+    vertical="center"
+    horizontal="center"  
+    
+  />
+
+
+  <nmd-container v-if="showcounter === 25" >
+        <nmd-author max-width="120px">
+          <template #統籌製作>蔡佩蓉</template>
+          <template #視覺設計>陳志儒</template>
+          <template #插畫視覺>柳佳妘</template>
+          <template #工程>焦冠儒、李靖元、周融聖</template>
+          <template #監製>范凌嘉、林秀姿、董谷音、潘如瑩</template>
+          <template #製作單位>聯合報新聞部</template>
+          <template #上線日期>2025.12</template>
+        </nmd-author>
+  </nmd-container>
+  <nmd-share v-if="showcounter === 25"
+    :facebook="{
+      href: 'https://www.facebook.com/sharer/sharer.php?kid_directed_site=0&sdk=joey&u=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fplugins%2F&display=popup&ref=plugin&src=share_button',
+    }"
+    :line="{
+      href: 'https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fline.me%2Fen',
+      target: '_blank',
+    }"
+    :twitter="{
+      href: 'https://twitter.com/intent/tweet?text=Hello%20world',
+    }"
+    twitter-icon="x">
+  </nmd-share>
+  
+  <nmd-footer :year="2022" v-if="showcounter === 25"></nmd-footer>
 
 </template>
 
+<style scoped>
+  :deep(.nmd-full-read-more-img) {
+    width: 100%;
+  }
+</style>
