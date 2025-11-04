@@ -21,21 +21,8 @@ import {
   NmdHeaderShare,
   NmdMenu,
   NmdMenuItem,
-  NmdMenuGroup,
-  NmdPairGraphics,
-  NmdProgressbar,
-  NmdQuestionnaire,
-  NmdQuote,
-  NmdRoundButton,
-  NmdSeries,
-  NmdSeriesItem,
-  NmdSingleGraphics,
   NmdShare,
-  NmdToTop,
-  NmdDigitalHeader,
-  NmdSubTextHide,
   NmdFullReadMore,
-  NmdDigitalFooter
 } from "@udn-digital-center/common-components";
 
 
@@ -748,12 +735,6 @@ function createRadarChartmob(data: number[]) {
 
 
 
-
-
-
-
-
-
 //分類條件
 
 
@@ -949,8 +930,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-
-   <nmd-menu>
+  <!--
+  <nmd-menu>
     <nmd-menu-item to="https://vip.udn.com/event/newmedia_genz-workplace-values">全面拆解Z世代職場新秩序</nmd-menu-item>
     <nmd-menu-item to="https://udn.com/newmedia/office/">更多數位專題</nmd-menu-item>
   </nmd-menu>
@@ -973,7 +954,7 @@ onBeforeUnmount(() => {
     <nmd-hamburger></nmd-hamburger>
   </nmd-header>
 
-
+-->
 
 
 
@@ -1021,9 +1002,9 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div class="buttonrow">
-      <button class="download-btn" @click="downloadimg(feature[2])">下載圖表</button> 
-      <button class="share-btn" @click="share">分享結果</button>
-      <button class="restart-btn" @click="showcounter=-1; answersScores=[]; chartdata=[]; noromalizechartdata=[]; feature=[]; maxIndex=null; twoconbine.length=0; createRadarChart([])">重新測驗</button>
+      <button class="download-btn" @click="downloadimg(feature[2])">儲存結果圖</button> 
+      <button class="share-btn" @click="share">分享測驗</button>
+      <button class="restart-btn" @click="showcounter=-1; answersScores=[]; chartdata=[]; noromalizechartdata=[]; feature=[]; maxIndex=null; twoconbine.length=0; createRadarChart([])">再玩一次</button>
     </div>
     <div class="sharelink" v-if="sharebutton"> 
       <a :href="shareURL_fb" target="_blank" rel="noopener noreferrer">
@@ -1069,7 +1050,7 @@ onBeforeUnmount(() => {
       </div>
   </div>
 
-
+<!--
 
   <card :feature=feature[0] :device=device v-if="showcounter === 25"></card>
 
@@ -1078,7 +1059,7 @@ onBeforeUnmount(() => {
 
 
 
-  <NmdFullReadMore v-if="showcounter === 25"
+  <NmdFullReadMore 
     title="全面拆解Z世代職場新秩序"
     content="本專題透過多位Z世代受訪者的現身故事，拆解這代年輕人對職場的全新想像。當高薪不再是成功唯一指標，他們在找的其實是什麼？"
     href="https://vip.udn.com/vip/index"
@@ -1117,11 +1098,16 @@ onBeforeUnmount(() => {
   </nmd-share>
   
   <nmd-footer :year="2022" v-if="showcounter === 25"></nmd-footer>
-
+-->
 </template>
 
 <style scoped>
   :deep(.nmd-full-read-more-img) {
     width: 100%;
+    object-position: bottom;
+
+    @media (min-width: 768px) {
+      object-position: center;
+    }
   }
 </style>

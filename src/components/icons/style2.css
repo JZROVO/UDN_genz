@@ -52,6 +52,19 @@
     } 
 }
 
+@media (max-width: 414px) {
+    .questionpic{
+        max-width: 295px;
+        height: 232px;
+    } 
+}
+
+
+
+
+
+
+
 
 .answermain{
     font-family: Noto Sans TC;
