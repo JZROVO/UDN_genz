@@ -967,7 +967,7 @@ onBeforeUnmount(() => {
 
   <div class="firstpage" v-if="showcounter === -1">
     <div class="container1"> 
-      <div class="title">Z世代都怎麼想?</div>
+      <div class="title">Z世代都這樣想?</div>
       <div class="subtitle">測測看你在職場裡是哪種動物</div>
       <picture>
         <source media="(max-width: 414px)" :srcset="url+'MOB/genz_workplace_quiz_pic01_02motion_mob.gif'" />
@@ -1034,7 +1034,7 @@ onBeforeUnmount(() => {
       <div class="buttonrow">
         <div class="sharecontainer">
           <button class="share-btn" @click="share">分享測驗</button>        
-          <div class="sharelink" :style="{ visibility: sharebutton ?  'visible' : 'hidden' }" > 
+          <div class="sharelink" v-if="sharebutton"  > 
             <a :href="shareURL_fb" target="_blank" rel="noopener noreferrer">
               <img :src="url+'FB-f-Logo.png'" alt="Facebook" class="facebookicon"/>
             </a>

@@ -39,6 +39,8 @@ button {
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 101; /* 圖片蓋在遮罩上 */
+    display: flex;
+    justify-content: center;
 }   
 
 .filterpic{
@@ -51,14 +53,13 @@ button {
 @media (max-width: 768px) {
   .filterpicarea {
     width: 100%;
-    left: 0;
-    transform: translateY(-50%); /* 只垂直置中 */
+    /* left and transform are handled by the base style */
   }
 
   .filterpic {
     width: 100%;
     height: auto;
-    max-width: none; /* 取消原本最大寬度限制 */
+    max-width:589px; /* 取消原本最大寬度限制 */
   }
 }
 
@@ -66,7 +67,17 @@ button {
 
 
 
+@media (max-width: 414px) {
+  .filterpicarea {
+    width: 100%;
+  }
 
+  .filterpic {
+    width: 100%;
+    height: auto;
+    max-width: 360px; /* 取消原本最大寬度限制 */
+  }
+}
 
 
 
@@ -343,6 +354,10 @@ button {
 @media (max-width: 414px) {
     .answertext{    
         max-width: 244px;
+        padding-top:8px ;
+        padding-bottom: 8px;
+        
+
         
     } 
 }
