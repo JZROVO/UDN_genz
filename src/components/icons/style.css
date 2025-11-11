@@ -47,7 +47,7 @@ button {
     max-width: 664px;
     height: auto;
     cursor: pointer;   
-    
+    transition: 0.2s;
 }
 
 @media (max-width: 768px) {

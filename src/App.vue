@@ -296,9 +296,9 @@ const data=[
     question: 'Q15：如果現在有多種工作選擇，你會偏向哪一種？',
     options: [
       { id: 1, text: '年薪穩定、升遷清楚的大企業', score: 1},
-      { id: 2, text: '自由彈性、專案制但收入不固定', score: 2 },
+      { id: 2, text: '自由彈性、專案制但收入不固定', score: 4 },
       { id: 3, text: '一邊上班、一邊經營副業' , score: 3},
-      { id: 4, text: '不想選邊站，還在觀望', score: 4 },
+      { id: 4, text: '不想選邊站，還在觀望', score: 2 },
     ],
     questionpic: url + 'PC/genz_workplace_quiz_pic04_02_pc.png',
     questionpicmob:url+'PAD/genz_workplace_quiz_pic04_02_padmob.png',
@@ -876,9 +876,16 @@ function downloadimg(imgurl: string, filename: string = 'image.jpg'){
 
 //實作分享
 const sharebutton = ref(false)
+
 function share(){
-  sharebutton.value = true
+ 
+    sharebutton.value = true
   
+  
+  
+
+
+
   //if (navigator.share) {
   //  navigator.share({
   //    title: '我的職場動物測驗結果',
@@ -930,7 +937,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!--
+ 
   <nmd-menu>
     <nmd-menu-item to="https://vip.udn.com/event/newmedia_genz-workplace-values">全面拆解Z世代職場新秩序</nmd-menu-item>
     <nmd-menu-item to="https://udn.com/newmedia/office/">更多數位專題</nmd-menu-item>
@@ -939,14 +946,14 @@ onBeforeUnmount(() => {
   <nmd-header>
     <nmd-header-share
       :facebook="{
-        href: 'facebook-url',
+        href: shareURL_fb,
       }"
       :line="{
-        href: 'line-url',
+        href: shareURL_line,
         target: '_blank',
       }"
       :twitter="{
-        href: 'twitter-url',
+        href: shareURL_twitter,
       }"
       theme="dark"
       twitter-icon="x"
@@ -954,7 +961,7 @@ onBeforeUnmount(() => {
     <nmd-hamburger></nmd-hamburger>
   </nmd-header>
 
--->
+
 
 
 
@@ -1034,7 +1041,7 @@ onBeforeUnmount(() => {
       <div class="buttonrow">
         <div class="sharecontainer">
           <button class="share-btn" @click="share">分享測驗</button>        
-          <div class="sharelink" v-if="sharebutton"  > 
+          <div class="sharelink" v-if="sharebutton" > 
             <a :href="shareURL_fb" target="_blank" rel="noopener noreferrer">
               <img :src="url+'FB-f-Logo.png'" alt="Facebook" class="facebookicon"/>
             </a>
@@ -1050,12 +1057,12 @@ onBeforeUnmount(() => {
       </div>
   </div>
 
-<!--
+
 
   <card :feature=feature[0] :device=device v-if="showcounter === 25"></card>
 
 
-  <div>{{ feature[0] }}</div>
+ <!--<div>{{ feature[0] }}</div>-->
 
 
 
@@ -1068,7 +1075,7 @@ onBeforeUnmount(() => {
     :pc-src="url+'PC/genz_workplace_quiz_pic09_01_pc@2x.jpg'"
     vertical="center"
     horizontal="center"  
-    
+    v-if="showcounter === 25"
   />
 
 
@@ -1085,20 +1092,20 @@ onBeforeUnmount(() => {
   </nmd-container>
   <nmd-share v-if="showcounter === 25"
     :facebook="{
-      href: 'https://www.facebook.com/sharer/sharer.php?kid_directed_site=0&sdk=joey&u=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fplugins%2F&display=popup&ref=plugin&src=share_button',
+      href: shareURL_fb,
     }"
     :line="{
-      href: 'https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fline.me%2Fen',
+      href: shareURL_line,
       target: '_blank',
     }"
     :twitter="{
-      href: 'https://twitter.com/intent/tweet?text=Hello%20world',
+      href: shareURL_twitter,
     }"
     twitter-icon="x">
   </nmd-share>
   
   <nmd-footer :year="2022" v-if="showcounter === 25"></nmd-footer>
--->
+
 </template>
 
 <style scoped>

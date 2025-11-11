@@ -405,7 +405,6 @@ body{
     display: flex;
     flex-direction: row;
     justify-content: center; /* 水平置中 */
-    align-items: center;     /* 垂直置中 */
     gap:54px;
     margin-top:40px ;
     padding-bottom:20px ;
@@ -444,6 +443,7 @@ body{
     vertical-align: middle;
     cursor: pointer;
     box-shadow: 4px 4px 0 rgba(0, 0, 0, 1) ;
+    transition: 0.2s;
 }
 
 .download-btn:hover, .share-btn:hover, .restart-btn:hover{
