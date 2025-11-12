@@ -23,6 +23,7 @@ import {
   NmdMenuItem,
   NmdShare,
   NmdFullReadMore,
+  NmdToTop
 } from "@udn-digital-center/common-components";
 
 
@@ -878,25 +879,7 @@ function downloadimg(imgurl: string, filename: string = 'image.jpg'){
 const sharebutton = ref(false)
 
 function share(){
- 
     sharebutton.value = true
-  
-  
-  
-
-
-
-  //if (navigator.share) {
-  //  navigator.share({
-  //    title: '我的職場動物測驗結果',
-  //    text: `我在測驗中的結果是 ${feature.value[0]}！快來試試看吧！`,
-  //    url: window.location.href, // 分享當前頁面
-  //  })
-  //  .then(() => console.log('分享成功'))
-  //  .catch((err) => console.error('分享失敗', err));
-  //} else {
-  //  alert('此裝置不支援分享功能，請手動複製連結');
-  //}
 }
 
 
@@ -982,7 +965,7 @@ onBeforeUnmount(() => {
         <img :src="url+'PC/genz_workplace_quiz_pic01_02motion_pc.gif'" alt="mainpicture" class="mainpicture"/> 
       </picture>
       <div class="intro">自由、自主與彈性——Z世代帶來新的職場關鍵字。透過這份測驗，你將探索自己的工作價值觀與特質，發現自己是哪種職場動物，找到專屬的生存模式。</div>
-      <button class="start-btn" @click="showcounter=0">點擊測驗</button>
+      <button class="start-btn" id="start" @click="showcounter=0">點擊測驗</button>
     </div>
   </div>
  
@@ -1009,9 +992,9 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div class="buttonrow">
-      <button class="download-btn" @click="downloadimg(feature[2])">儲存結果圖</button> 
-      <button class="share-btn" @click="share">分享測驗</button>
-      <button class="restart-btn" @click="showcounter=-1; answersScores=[]; chartdata=[]; noromalizechartdata=[]; feature=[]; maxIndex=null; twoconbine.length=0; createRadarChart([])">再玩一次</button>
+      <button class="download-btn" id="download" @click="downloadimg(feature[2])">儲存結果圖</button> 
+      <button class="share-btn" id="share"@click="share">分享測驗</button>
+      <button class="restart-btn" id="restart" @click="showcounter=-1; answersScores=[]; chartdata=[]; noromalizechartdata=[]; feature=[]; maxIndex=null; twoconbine.length=0; createRadarChart([])">再玩一次</button>
     </div>
     <div class="sharelink" v-if="sharebutton"> 
       <a :href="shareURL_fb" target="_blank" rel="noopener noreferrer">
@@ -1040,7 +1023,7 @@ onBeforeUnmount(() => {
       <div class="imgsavetext">長按上方圖片即可儲存<br/>分享給朋友測測看，誰跟你最合拍！</div>
       <div class="buttonrow">
         <div class="sharecontainer">
-          <button class="share-btn" @click="share">分享測驗</button>        
+          <button class="share-btn"id="share" @click="share">分享測驗</button>        
           <div class="sharelink" v-if="sharebutton" > 
             <a :href="shareURL_fb" target="_blank" rel="noopener noreferrer">
               <img :src="url+'FB-f-Logo.png'" alt="Facebook" class="facebookicon"/>
@@ -1053,7 +1036,7 @@ onBeforeUnmount(() => {
             </a>
           </div>  
         </div>
-        <button class="restart-btn" @click="showcounter=-1; answersScores=[]; chartdata=[]; noromalizechartdata=[]; feature=[]; maxIndex=null; twoconbine.length=0; createRadarChart([])">再玩一次</button>
+        <button class="restart-btn" id="restart" @click="showcounter=-1; answersScores=[]; chartdata=[]; noromalizechartdata=[]; feature=[]; maxIndex=null; twoconbine.length=0; createRadarChart([])">再玩一次</button>
       </div>
   </div>
 
@@ -1090,7 +1073,7 @@ onBeforeUnmount(() => {
           <template #上線日期>2025.12</template>
         </nmd-author>
   </nmd-container>
-  <nmd-share v-if="showcounter === 25"
+  <nmd-share v-if="showcounter === 25" style="padding-bottom: 80px"
     :facebook="{
       href: shareURL_fb,
     }"
@@ -1103,7 +1086,8 @@ onBeforeUnmount(() => {
     }"
     twitter-icon="x">
   </nmd-share>
-  
+  <nmd-to-top v-if="showcounter === 25"></nmd-to-top>
+
   <nmd-footer :year="2022" v-if="showcounter === 25"></nmd-footer>
 
 </template>

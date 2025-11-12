@@ -15,9 +15,7 @@ button {
   cursor: pointer;         /* 改成手指指標 */
 }
 
-body{
-    margin-top:-18px;
-}
+
 .firstpage{
     background-color: #FCCE42;
     min-height: 100dvh;

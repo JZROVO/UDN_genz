@@ -13,11 +13,24 @@ button {
 
 .background {
     background-color: #FCCE42;
-    min-height: 100dvh; 
+    min-height: 100dvh;
     height: 100%;
-    padding-bottom: 40px;
     position: relative; 
 }
+
+
+@media (max-width: 768px) {
+  .background {
+    padding-bottom: 40px;
+  }            
+}
+
+
+
+
+
+
+
 
 .filter{
     background-color: rgba(187, 131, 2, 0.9); /* 半透明 */
