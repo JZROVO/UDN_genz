@@ -947,14 +947,6 @@ onBeforeUnmount(() => {
 
 
 
-
-
-
-
-
-
-
-
   <div class="firstpage" v-if="showcounter === -1">
     <div class="container1"> 
       <div class="title">Z世代都這樣想?</div>
@@ -969,7 +961,6 @@ onBeforeUnmount(() => {
     </div>
   </div>
  
-  <!--<button class="start-btn" @click="showcounter=0" v-if="showcounter === -1">點擊測驗</button>-->
 
   <Questions
     v-if="showcounter < data.length && showcounter >= 0"
@@ -1045,8 +1036,6 @@ onBeforeUnmount(() => {
   <card :feature=feature[0] :device=device v-if="showcounter === 25"></card>
 
 
- <!--<div>{{ feature[0] }}</div>-->
-
 
 
   <NmdFullReadMore 
@@ -1057,7 +1046,7 @@ onBeforeUnmount(() => {
     :pad-src="url+'PAD/genz_workplace_quiz_pic09_01_pad@2x.jpg'"
     :pc-src="url+'PC/genz_workplace_quiz_pic09_01_pc@2x.jpg'"
     vertical="center"
-    horizontal="center"  
+    horizontal="start"  
     v-if="showcounter === 25"
   />
 
