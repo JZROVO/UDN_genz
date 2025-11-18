@@ -28,10 +28,6 @@ button {
 
 
 
-
-
-
-
 .filter{
     background-color: rgba(187, 131, 2, 0.9); /* 半透明 */
     position: absolute;
@@ -72,7 +68,7 @@ button {
   .filterpic {
     width: 100%;
     height: auto;
-    max-width:589px; /* 取消原本最大寬度限制 */
+    max-width:360px; /* 取消原本最大寬度限制 */
   }
 }
 
@@ -123,7 +119,7 @@ button {
 
 @media (max-width: 414px) {
     .progessbar{
-        padding-top:40px;
+        padding-top:60px;
         max-width: 280px;
        
     } 
@@ -358,7 +354,8 @@ button {
 @media (max-width: 768px) {
     .answertext{    
         max-width: 340px;
-        
+        padding-top:8px ;
+        padding-bottom: 8px;
     } 
 }
 
@@ -367,19 +364,16 @@ button {
 @media (max-width: 414px) {
     .answertext{    
         max-width: 244px;
-        padding-top:8px ;
-        padding-bottom: 8px;
-        
-
-        
     } 
 }
 
 
 
 
-.answerbtn:hover{
+@media (min-width: 1024px) {
+  .answerbtn:hover {
     background: black;
-    color:white
+    color: white;
+  }
 }
    

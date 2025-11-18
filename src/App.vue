@@ -926,7 +926,7 @@ onBeforeUnmount(() => {
     <nmd-menu-item to="https://udn.com/newmedia/office/">更多數位專題</nmd-menu-item>
   </nmd-menu>
 
-  <nmd-header>
+  <nmd-header custom-bg="transparent">
     <nmd-header-share
       :facebook="{
         href: shareURL_fb,
