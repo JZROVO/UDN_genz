@@ -1090,4 +1090,14 @@ onBeforeUnmount(() => {
       object-position: center;
     }
   }
+
+
+
+
+
+
+
+  :deep(.nmd-share-button--dark path) {
+    fill: black;
+  }
 </style>
