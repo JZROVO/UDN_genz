@@ -1093,11 +1093,18 @@ onBeforeUnmount(() => {
 
 
 
-
-
-
-
   :deep(.nmd-share-button--dark path) {
     fill: black;
   }
+
+
+
+  :deep(.nmd-full-read-more-container){
+    @media (min-width: 1024px) {
+      justify-content: start;
+    }
+  }
+
+
+
 </style>
