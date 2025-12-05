@@ -1048,6 +1048,7 @@ onBeforeUnmount(() => {
     vertical="center"
     horizontal="start"  
     v-if="showcounter === 25"
+    
   />
 
 
@@ -1076,7 +1077,6 @@ onBeforeUnmount(() => {
     twitter-icon="x">
   </nmd-share>
   <nmd-to-top v-if="showcounter === 25"></nmd-to-top>
-
   <nmd-footer :year="2022" v-if="showcounter === 25"></nmd-footer>
 
 </template>
@@ -1091,13 +1091,9 @@ onBeforeUnmount(() => {
     }
   }
 
-
-
   :deep(.nmd-share-button--dark path) {
     fill: black;
   }
-
-
 
   :deep(.nmd-full-read-more-container){
     @media (min-width: 1024px) {

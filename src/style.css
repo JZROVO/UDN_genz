@@ -98,6 +98,7 @@ button {
     line-height: 40px;
     letter-spacing: 0%;
     text-align: center;
+    
 }
 
 
@@ -121,6 +122,7 @@ button {
         padding:0 20px;
         box-sizing: border-box;
         width:100%;
+        padding-top:5px
     }
 }
 
@@ -179,16 +181,6 @@ button {
 
 
 
-
-
-
-
-
-
-
-
-
-
 .intro{
     font-family: Noto Sans TC;
     font-weight: 500;
@@ -225,7 +217,7 @@ button {
     height: 60px;
     background-color: #FFFFFF;
     border: none;
-    border-radius: 25px;
+    border-radius: 50px;
     font-family: Noto Sans TC;
     font-weight: 700;
     font-style: Bold;
