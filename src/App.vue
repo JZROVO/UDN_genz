@@ -748,8 +748,10 @@ function condition1(): boolean {
     const max = Math.max(...threeconbine)
     const min = Math.min(...threeconbine)
 
-    if (max - min <= 15) {
+    if (max - min <= 10) {
+      console.log("by conditon1")
       return true
+      
     }
   }
 
@@ -772,8 +774,33 @@ function condition2() {
   // 取得值陣列計算差距
   const values = twoconbine.map(item => item.value)
 
-  if (count === 2 && (values.length && Math.max(...values) - Math.min(...values) < 10)) {
+  if (count === 2 && (values.length && Math.max(...values) - Math.min(...values) <= 10)) {
+    console.log("by conditon2")
     return true
+  }else if(count > 2 ){
+     // 依 value 排序（大→小）
+    const sorted = [...twoconbine].sort((a, b) => b.value - a.value)
+
+    // 取最高兩筆
+    const topTwo = sorted.slice(0, 2)
+
+    // 檢查差距
+    if (Math.abs(topTwo[0].value - topTwo[1].value) <= 10) {
+
+      // ★★★ 你要求的部分：更新 twoconbine ★★★
+
+      // 依 index 由小→大 排序
+      topTwo.sort((a, b) => a.index - b.index)
+
+      // 清掉原本的 twoconbine 並放入兩筆資料
+      twoconbine.length = 0
+      twoconbine.push(...topTwo)
+
+      console.log("by condition2: top 2 among many")
+      return true
+    }
+
+    
   }
   return false
 }
@@ -790,6 +817,7 @@ function condition3(): boolean {
 
   if (maxItem.value > 75) {
     maxIndex.value = maxItem.index
+    console.log("by conditon3")
     return true
   }
 

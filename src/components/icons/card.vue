@@ -65,7 +65,7 @@ const cardData = [
     imagephone:baseUrl+"MOB/genz_workplace_quiz_pic08_06_fox_mob.png",
     name: "狐狸",
     hashtag: "#危機處理高手",
-    description: "重視學習與專業，工作帶來成就意義，追求知識深度。",
+    description: "兼具自主性與工作彈性，突發狀況能靈活應對。",
     sort:[8,5,2,7]
   },
   {
