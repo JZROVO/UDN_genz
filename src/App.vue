@@ -418,7 +418,7 @@ const data=[
     progressbarpad:url + 'PAD/genz_workplace_quiz_bar_21_padmob.png',
     filter: url+'PC/genz_workplace_quiz_pic06_01_pc.png',
     filterhover: url+'PC/genz_workplace_quiz_pic06_0102_pc.png',
-    filtermob: url+'MOB/genz_workplace_quiz_pic05_01_mob.png',
+    filtermob: url+'MOB/genz_workplace_quiz_pic06_01_mob.png',
     filterbgc:"rgba(68,185,211,0.9)",
     bgc: '#6BCCE2',
   },
@@ -787,8 +787,6 @@ function condition2() {
     // 檢查差距
     if (Math.abs(topTwo[0].value - topTwo[1].value) <= 10) {
 
-      // ★★★ 你要求的部分：更新 twoconbine ★★★
-
       // 依 index 由小→大 排序
       topTwo.sort((a, b) => a.index - b.index)
 
@@ -1079,31 +1077,32 @@ onBeforeUnmount(() => {
     
   />
 
-
-  <nmd-container v-if="showcounter === 25" >
-        <nmd-author max-width="120px">
-          <template #統籌製作>蔡佩蓉</template>
-          <template #視覺設計>陳志儒</template>
-          <template #插畫視覺>柳佳妘</template>
-          <template #工程>焦冠儒、李靖元、周融聖</template>
-          <template #監製>范凌嘉、林秀姿、董谷音、潘如瑩</template>
-          <template #製作單位>聯合報新聞部</template>
-          <template #上線日期>2025.12</template>
-        </nmd-author>
-  </nmd-container>
-  <nmd-share v-if="showcounter === 25" style="padding-bottom: 80px"
-    :facebook="{
-      href: shareURL_fb,
-    }"
-    :line="{
-      href: shareURL_line,
-      target: '_blank',
-    }"
-    :twitter="{
-      href: shareURL_twitter,
-    }"
-    twitter-icon="x">
-  </nmd-share>
+  <div v-if="showcounter === 25" style="background: #f1f1f1">
+    <nmd-container v-if="showcounter === 25" >
+          <nmd-author max-width="120px">
+            <template #統籌製作>蔡佩蓉</template>
+            <template #視覺設計>陳志儒</template>
+            <template #插畫視覺>柳佳妘</template>
+            <template #工程>焦冠儒、李靖元、周融聖</template>
+            <template #監製>范凌嘉、林秀姿、董谷音、潘如瑩</template>
+            <template #製作單位>聯合報新聞部</template>
+            <template #上線日期>2025.12</template>
+          </nmd-author>
+    </nmd-container>
+    <nmd-share v-if="showcounter === 25" style="padding-bottom: 80px"
+      :facebook="{
+        href: shareURL_fb,
+      }"
+      :line="{
+        href: shareURL_line,
+        target: '_blank',
+      }"
+      :twitter="{
+        href: shareURL_twitter,
+      }"
+      twitter-icon="x">
+    </nmd-share>
+  </div>
   <nmd-to-top v-if="showcounter === 25"></nmd-to-top>
   <nmd-footer :year="2022" v-if="showcounter === 25"></nmd-footer>
 
@@ -1129,6 +1128,6 @@ onBeforeUnmount(() => {
     }
   }
 
-
+  
 
 </style>

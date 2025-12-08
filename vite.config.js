@@ -6,7 +6,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/newmedia/2025/genz_workplace_quiz/',
+  base: '/test/genz_workplace_quiz/',  // '/newmedia/2025/genz_workplace_quiz/'
   plugins: [
     vue(),
     vueDevTools(),

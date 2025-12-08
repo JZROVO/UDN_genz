@@ -178,9 +178,8 @@ button {
 
 
 .questiontext{
-    font-family: Noto Sans TC;
+    font-family: "Noto Sans TC","Noto Serif TC", serif;
     font-weight: 700;
-    font-style: Bold;
     font-size: 28px;
     line-height: 46px;
     letter-spacing: 0%;
@@ -198,9 +197,8 @@ button {
     .questiontext{
         max-width: 302px;
         width:100%;
-        font-family: Noto Sans TC;
+        font-family: "Noto Sans TC";
         font-weight: 500;
-        font-style: Medium;
         font-size: 21px;
         line-height: 30px;
 
@@ -315,6 +313,7 @@ button {
     width: 100%;
     max-width:620px;
     height: auto;
+    font-family: "Noto Sans TC", "Noto Sans", "PingFang TC", system-ui, sans-serif;
     position: relative;
     font-weight: 400;
     font-style: Regular;

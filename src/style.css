@@ -1,9 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap');
+
 
 * {
     margin: 0;
     padding: 0;
     
 }
+
 button {
   appearance: none;        /* 移除系統樣式 */
   -webkit-appearance: none; /* Safari */
@@ -494,5 +497,3 @@ button {
   height:36px;
   border-radius: 50%;
 }
-
-
