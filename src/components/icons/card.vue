@@ -321,20 +321,20 @@ onBeforeUnmount(() => {
 
 <style>
 .swiper-button-prev {
-  background: url('https://vip.udn.com/newmedia/genz_workplace_quiz/img/click_left_logo.svg') no-repeat center;
+  background: url('https://vip.udn.com/newmedia/2025/genz_workplace_quiz/img/click_left_logo.png') no-repeat center;
   background-size: contain;
   width: 70px;
   height: 70px;
-  left: 0px;
+  left: 25px;
   
 }
 
 .swiper-button-next {
-  background: url('https://vip.udn.com/newmedia/genz_workplace_quiz/img/click_right_logo.svg') no-repeat center;
+  background: url('https://vip.udn.com/newmedia/2025/genz_workplace_quiz/img/click_right_logo.png') no-repeat center;
   background-size: contain;
   width: 70px;
   height: 70px;
-  right: 0px;
+  right: 25px;
   
 
 }

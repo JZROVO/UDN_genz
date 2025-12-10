@@ -36,6 +36,10 @@
 
 
 
+
+
+
+
 .subquestion {
     font-family: "Noto Sans TC";
     font-weight: 400;
@@ -76,7 +80,7 @@
 
 
 .answermain{
-    font-family: Noto Sans TC;
+    font-family: "Noto Sans TC";
     font-weight: 700;
     font-style: Bold;
     font-size: 20px;
@@ -115,5 +119,55 @@
         text-align: center;
         left:18px;
         position: relative;
+    } 
+}
+
+
+
+
+
+
+.answertext1{
+    width: 100%;
+    max-width:620px;
+    height: auto;
+    font-family: "Noto Sans TC", "Noto Sans", "PingFang TC", system-ui, sans-serif;
+    position: relative;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 18px;
+    line-height: 32px;
+    letter-spacing: 0%;
+    position: relative;
+    left:18px;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 768px) {
+    .answertext1{    
+        max-width: 340px;
+        padding-top:8px ;
+        padding-bottom: 8px;
+    } 
+}
+
+
+
+@media (max-width: 414px) {
+    .answertext1{    
+        max-width: 210px;
     } 
 }

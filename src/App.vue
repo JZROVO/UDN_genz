@@ -57,7 +57,7 @@ const data=[
   },
    {
     id: 2,
-    question: 'Q2：已規劃好請假出國10天，但突然遇到公司忙碌高峰期，你會？',
+    question: 'Q2：已規畫好請假出國10天，但突然遇到公司忙碌高峰期，你會？',
     options: [
       { id: 1, text: '取消休假，另作安排', score: 1},
       { id: 2, text: '請假但帶著電腦準備支援', score: 2 },
@@ -443,7 +443,7 @@ const data=[
     id: 23,
     question: 'Q23：你對於自己未來的職涯方向是否清晰？',
     options: [
-      { id: 1, text: '非常清楚，已有明確規劃與目標', score: 4},
+      { id: 1, text: '非常清楚，已有明確規畫與目標', score: 4},
       { id: 2, text: '有大致方向，但細節還在摸索', score: 3 },
       { id: 3, text: '還在探索階段，想多嘗試不同可能' , score: 2},
       { id: 4, text: '感到迷惘，不知道自己適合什麼', score: 1 },
@@ -654,7 +654,7 @@ function createRadarChartmob(data: number[]) {
           label: '你的分數',
           data,
           fill: true,
-          backgroundColor: 'rgba(255, 255, 255,0.6)',
+          backgroundColor: 'rgba(252, 206, 66, 0.6)',
           borderColor: '#FCCE42',
           pointBackgroundColor: '#FCCE42',
           pointBorderColor: '#fff',
@@ -676,20 +676,65 @@ function createRadarChartmob(data: number[]) {
       },
       scales: {
         r: {
-          angleLines: { display: true },
+          angleLines: { display: true,color: 'rgba(0, 0, 0, 1)',},
           suggestedMin: 0,
           suggestedMax: 100,
           ticks: { 
             display: false ,
             stepSize: 25
           },
+          grid: {
+            color: '#ccc',
+          },
           pointLabels: {
-            padding: 2,
+            padding: 3,
+            font: {
+              size: 14,
+            },
+          
           },
         },
       },
     },
     plugins: [
+     {
+      id: 'whitePolygonBackground',
+      beforeDraw(chart) {
+        const { ctx, scales, data } = chart;
+        const rScale = scales.r as any;
+        if (!rScale) return;
+
+        const centerX = rScale.xCenter;
+        const centerY = rScale.yCenter;
+
+        // 取得網格層數與 labels 數量
+        const labelsCount = (data.labels || []).length;
+        const stepCount = rScale.ticks.length;
+
+        // 外圈半徑
+        const radius = rScale.drawingArea;
+
+        ctx.save();
+        ctx.fillStyle = '#fff'; // 網格底色白色
+
+        // 畫每層網格（從內到外）
+        for (let i = 1; i <= stepCount; i++) {
+          const r = (radius / stepCount) * i;
+          ctx.beginPath();
+          for (let j = 0; j < labelsCount; j++) {
+            const angle = (Math.PI * 2 * j) / labelsCount - Math.PI / 2;
+            const x = centerX + Math.cos(angle) * r;
+            const y = centerY + Math.sin(angle) * r;
+            if (j === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+    },
     {
       id: 'fixedLabelAbove',
       afterDraw(chart) {
@@ -718,8 +763,8 @@ function createRadarChartmob(data: number[]) {
           const angle = (Math.PI * 2 * i) / total - Math.PI / 2; // 從頂部開始
           
           // 固定半徑，文字位置在外圈上方
-          const x = centerX + Math.cos(angle) * (outerRadius + 10); // 20px 往外偏移
-          const y = centerY + Math.sin(angle) * (outerRadius + 10);
+          const x = centerX + Math.cos(angle) * (outerRadius + 20); // 20px 往外偏移
+          const y = centerY + Math.sin(angle) * (outerRadius + 20);
 
           // 在外圈文字上方寫分數
           const value = values[i] as number;
@@ -982,7 +1027,7 @@ onBeforeUnmount(() => {
         <source media="(max-width: 768px)" :srcset="url+'PAD/genz_workplace_quiz_pic01_02motion_pad.gif'" />
         <img :src="url+'PC/genz_workplace_quiz_pic01_02motion_pc.gif'" alt="mainpicture" class="mainpicture"/> 
       </picture>
-      <div class="intro">自由、自主與彈性——Z世代帶來新的職場關鍵字。透過這份測驗，你將探索自己的工作價值觀與特質，發現自己是哪種職場動物，找到專屬的生存模式。</div>
+      <div class="intro">自由、自主、彈性，是Z世代定義的職場新關鍵字。透過這份測驗，你將探索自己的工作價值觀與特質，發現自己是哪種職場動物，找到專屬的生存模式。</div>
       <button class="start-btn" id="start" @click="showcounter=0">點擊測驗</button>
     </div>
   </div>
@@ -1000,7 +1045,7 @@ onBeforeUnmount(() => {
   />
 
   
-  <div class="result" v-show="showcounter === 25 && windowWidth>1280">
+  <div class="result" v-show="showcounter === 25 && windowWidth>=1280">
     <div class="result-title">你的職場命定動物是...</div>
     <div class="result-pic">
       <img :src="feature[1]" alt="feature" class="feature-pic"/>
@@ -1029,7 +1074,7 @@ onBeforeUnmount(() => {
 
  
 
-  <div class="result" v-show="showcounter === 25 && windowWidth<=1280">
+  <div class="result" v-show="showcounter === 25 && windowWidth<1280">
       <div class="result-title">你的五大工作觀解析</div>
       <div class="chart-wrapper"  v-show="showcounter === 25" >
           <canvas ref="chartRefmob" class="chart" ></canvas>
@@ -1086,7 +1131,7 @@ onBeforeUnmount(() => {
             <template #工程>焦冠儒、李靖元、周融聖</template>
             <template #監製>范凌嘉、林秀姿、董谷音、潘如瑩</template>
             <template #製作單位>聯合報新聞部</template>
-            <template #上線日期>2025.12</template>
+            <template #上線日期>2026.01.20</template>
           </nmd-author>
     </nmd-container>
     <nmd-share v-if="showcounter === 25" style="padding-bottom: 80px"

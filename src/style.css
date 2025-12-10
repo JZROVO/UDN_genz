@@ -4,7 +4,7 @@
 * {
     margin: 0;
     padding: 0;
-    
+    touch-action: manipulation; /* 避免雙擊放大 */
 }
 
 button {
@@ -17,6 +17,15 @@ button {
   outline: none;           /* 移除 focus 外框（可選） */
   cursor: pointer;         /* 改成手指指標 */
 }
+
+
+button:active {
+  background: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+
 
 
 .firstpage{
@@ -72,16 +81,16 @@ button {
 
 
 
-@media (max-width: 414px) {
+@media (max-width: 413px) {
     .title{
         max-width:286px;
-        font-size: 40px;
+        font-size: 30px;
         line-height: 45px;
         text-align: center;
+        text-shadow: 2px 2px 0 rgb(255, 255, 255);
 
     }
 }
-
 
 
 
@@ -157,7 +166,7 @@ button {
     height: auto;
     padding-top:40px;
     width:100%;
-    background-image: url('https://vip.udn.com/newmedia/genz_workplace_quiz/img/PC/genz_workplace_quiz_pic01_02preview_pc.jpg');
+    background-image: url('https://vip.udn.com/newmedia/genz_workplace_quiz/img/PC/genz_workplace_quiz_pic01_02preview_pc.jpg') no-repeat;
     background-size: cover;
     background-position: center  40px;
     
@@ -166,16 +175,17 @@ button {
 @media (max-width: 768px) {
     .mainpicture{
         max-width: 768px;
-        background-image: url('https://vip.udn.com/newmedia/genz_workplace_quiz/img/PAD/genz_workplace_quiz_pic01_02preview_pad.jpg')
+        background-image: url('https://vip.udn.com/newmedia/genz_workplace_quiz/img/PAD/genz_workplace_quiz_pic01_02preview_pad.jpg') no-repeat
          
     }
 }
 
 
 
+
 @media (max-width: 414px) {
     .mainpicture{
-        background-image: url('https://vip.udn.com/newmedia/genz_workplace_quiz/img/MOB/genz_workplace_quiz_pic01_02preview_mob.jpg')
+        background-image: url('https://vip.udn.com/newmedia/genz_workplace_quiz/img/MOB/genz_workplace_quiz_pic01_02preview_mob.jpg') no-repeat
          
     }
 }
@@ -310,7 +320,7 @@ button {
 }
 
 .result-title{
-    font-family: Noto Sans TC;
+    font-family: "Noto Sans TC";
     font-weight: 700;
     font-style: Bold;
     font-size: 42px;
@@ -336,7 +346,21 @@ button {
 
 
 
+@media (max-width: 414px) {
+    .result-title{
+       
+        font-weight: 700;
+       
+       
+     
+        line-height: 46px;
+        letter-spacing: 0%;
+        text-align: center;
 
+
+    
+    }
+}
 
 
 
@@ -379,7 +403,7 @@ button {
 
 
 .imgsavetext{
-    font-family: Noto Sans TC;
+    font-family: "Noto Sans TC";
     font-weight: 700;
     font-style: Bold;
     font-size: 20px;
@@ -390,7 +414,12 @@ button {
 }
 
 
-
+@media (max-width: 414px) {
+    .imgsavetext{
+        width:auto;
+        padding:0px 20px;
+    }
+}
 
 
 
@@ -414,6 +443,14 @@ button {
         justify-content: center; /* 水平置中 */
         align-items: center;     /* 垂直置中 */
         gap:20px;
+        
+    }
+}
+
+
+@media (max-width: 414px) {
+    .buttonrow{
+       padding-bottom:0px ;
         
     }
 }
@@ -467,7 +504,11 @@ button {
 }
 
 
-
+@media (max-width: 414px) {
+    .restart-btn{
+        margin-bottom: 0px;
+    }
+}
 
 
 

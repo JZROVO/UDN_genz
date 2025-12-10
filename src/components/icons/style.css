@@ -84,7 +84,7 @@ button {
   .filterpic {
     width: 100%;
     height: auto;
-    max-width: 360px; /* 取消原本最大寬度限制 */
+    max-width: 350px; /* 取消原本最大寬度限制 */
   }
 }
 

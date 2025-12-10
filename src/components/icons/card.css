@@ -16,7 +16,7 @@
 .readmore{
   width: 100%;
   height:auto;
- 
+  
   }
 }
 
@@ -24,7 +24,7 @@
 .readmore{
   width: 100%;
   height: auto;
- 
+  padding-top:0px
   }
 }
 
@@ -37,7 +37,7 @@
 
 .topicread{
   height: auto;
-  font-family: Noto Sans TC;
+  font-family: "Noto Sans TC";
   font-weight: 700;
   font-style: Bold;
   font-size: 42px;
@@ -64,6 +64,7 @@
   .topicread{
     height: 46px;
     width: 280px;
+    font-size: 32px;
   }
 }
 
