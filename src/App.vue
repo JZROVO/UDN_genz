@@ -748,7 +748,7 @@ function createRadarChartmob(data: number[]) {
 
           ctx.save();
           ctx.fillStyle = 'rgba(0,0,0,0.6)';
-          ctx.font = 'bold 12px Arial';
+          ctx.font = 'bold 18px Arial';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
 
@@ -779,10 +779,27 @@ function createRadarChartmob(data: number[]) {
             const labelX = centerX + Math.cos(angle) * labelRadius;
             const labelY = centerY + Math.sin(angle) * labelRadius - 10;
 
-            // 數字位置 → 往外推，避免與文字重疊
-            const extraOffset = 16; // 可以視文字大小調整
-            const valueX = labelX + Math.cos(angle) * extraOffset+20;
-            const valueY = labelY + Math.sin(angle) * extraOffset;
+            const extraOffset = 16;
+
+            // 🔴 新增：左右微調
+            let horizontalOffset = 0;
+            if (Math.cos(angle) > 0) {
+              horizontalOffset = 18;   // 右邊兩個
+            } else if (Math.cos(angle) < 0) {
+              horizontalOffset = -18;  // 左邊兩個
+            }
+
+            const valueX =
+              labelX + Math.cos(angle) * extraOffset + horizontalOffset;
+            const valueY =
+              labelY + Math.sin(angle) * extraOffset;
+
+
+
+
+
+
+
 
             ctx.fillText(String(values[i]), valueX, valueY);
           }
