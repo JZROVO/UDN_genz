@@ -676,7 +676,7 @@ function createRadarChartmob(data: number[]) {
       },
       scales: {
         r: {
-          angleLines: { display: true,color: 'rgba(0, 0, 0, 1)',},
+          angleLines: { display: true,color: 'rgba(0, 0, 0, 0.2)',},
           suggestedMin: 0,
           suggestedMax: 100,
           ticks: { 
@@ -737,39 +737,58 @@ function createRadarChartmob(data: number[]) {
     },
     {
       id: 'fixedLabelAbove',
-      afterDraw(chart) {
-        const { ctx, chartArea, scales } = chart;
-        if (!scales.r) return;
+        afterDraw(chart) {
+          const { ctx, scales } = chart;
+          if (!scales.r) return;
 
-        const rScale = scales.r as any;
-        const centerX = (chartArea.left + chartArea.right) / 2;
-        const centerY = (chartArea.top + chartArea.bottom) / 2;
-        const outerRadius = rScale.drawingArea; // 外圈半徑
+          const rScale = scales.r as any;
+          const centerX = rScale.xCenter;
+          const centerY = rScale.yCenter;
+          const outerRadius = rScale.drawingArea;
 
-        ctx.save();
-        ctx.fillStyle = '#000';
-        ctx.font = 'bold 14px Arial';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
+          ctx.save();
+          ctx.fillStyle = 'rgba(0,0,0,0.6)';
+          ctx.font = 'bold 12px Arial';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
 
-        const labels = chart.data.labels || [];
-        const dataset = chart.data.datasets[0];
-        if (!dataset) return;
-        const values = dataset.data as number[];
+          const labels = chart.data.labels || [];
+          const values = chart.data.datasets[0].data as number[];
+          const total = labels.length;
 
-        const total = labels.length;
-        const extraOffset = 10;
-        labels.forEach((label, i) => {
-          const angle = (Math.PI * 2 * i) / total - Math.PI / 2; // 從頂部開始
-          
-          // 固定半徑，文字位置在外圈上方
-          const x = centerX + Math.cos(angle) * (outerRadius + 20); // 20px 往外偏移
-          const y = centerY + Math.sin(angle) * (outerRadius + 20);
+          // 與 pointLabels 對齊的半徑
+          const labelRadius = outerRadius + (rScale.options.pointLabels?.padding || 0);
 
-          // 在外圈文字上方寫分數
-          const value = values[i] as number;
-          ctx.fillText(String(value), x, y);
+         labels.forEach((_, i) => {
+          const angle = (Math.PI * 2 * i) / total - Math.PI / 2;
+
+          if (i === 0) {
+            const labelRadius = outerRadius + (rScale.options.pointLabels?.padding || 0);
+            const labelX = centerX + Math.cos(angle) * labelRadius;
+            const labelY = centerY + Math.sin(angle) * labelRadius;
+
+            // 數字位置 → 往外推，避免與文字重疊
+            const extraOffset = 16; // 可以視文字大小調整
+            const valueX = labelX + Math.cos(angle) * extraOffset;
+            const valueY = labelY + Math.sin(angle) * extraOffset;
+
+            ctx.fillText(String(values[i]), valueX, valueY);
+          } else {
+            // pointLabels 文字位置
+            const labelRadius = outerRadius + (rScale.options.pointLabels?.padding || 0);
+            const labelX = centerX + Math.cos(angle) * labelRadius;
+            const labelY = centerY + Math.sin(angle) * labelRadius - 10;
+
+            // 數字位置 → 往外推，避免與文字重疊
+            const extraOffset = 16; // 可以視文字大小調整
+            const valueX = labelX + Math.cos(angle) * extraOffset+20;
+            const valueY = labelY + Math.sin(angle) * extraOffset;
+
+            ctx.fillText(String(values[i]), valueX, valueY);
+          }
         });
+          
+        
 
         ctx.restore();
       },

@@ -5,6 +5,7 @@
     margin: 0;
     padding: 0;
     touch-action: manipulation; /* 避免雙擊放大 */
+    -webkit-tap-highlight-color: transparent;
 }
 
 button {
@@ -84,7 +85,7 @@ button:active {
 @media (max-width: 413px) {
     .title{
         max-width:286px;
-        font-size: 30px;
+        font-size: 35px;
         line-height: 45px;
         text-align: center;
         text-shadow: 2px 2px 0 rgb(255, 255, 255);
@@ -283,7 +284,7 @@ button:active {
 
 
 
-@media (max-width: 1280px) {
+@media (max-width: 1279px) {
     .chart-wrapper{
         top:0px;
         left:0px;
@@ -296,8 +297,8 @@ button:active {
 
 @media (max-width: 414px) {
     .chart-wrapper{
-        width: 240px;
-        height: 200px;
+        width: 270px;
+        height: 220px;
     }
 }
 
@@ -315,8 +316,7 @@ button:active {
     align-items: center;     /* 垂直置中 */
     width: 100%;
     height: auto;
-    
-
+    padding-bottom: 20px;
 }
 
 .result-title{
@@ -387,7 +387,7 @@ button:active {
 
 
 
-@media (max-width: 1280px) {
+@media (max-width: 1279px) {
     .feature-pic{
         max-width:414px;
         width:100%;

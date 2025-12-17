@@ -13,7 +13,7 @@ const answers = [
   { id: 1, main: 'Z世代 13~28歲',sub:' (1997~2012年出生)', score: 0},
   { id: 2, main: 'Y世代 29~44歲',sub:' (1981~1996年出生)', score: 0 },
   { id: 3, main: 'X世代 45~60歲' ,sub:' (1965~1980年出生)', score:0 },
-  { id: 4, main: '嬰兒潮世代或更早61歲以上 ',sub:'(1964年以前出生)', score: 0 },
+  { id: 4, main: '嬰兒潮世代或更早 61歲以上 ',sub:'(1964年以前出生)', score: 0 },
 ];
 
 const emit = defineEmits<{
