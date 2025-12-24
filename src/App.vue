@@ -587,37 +587,67 @@ function createRadarChart(data: number[]) {
     {
       id: 'fixedLabelAbove',
       afterDraw(chart) {
-        const { ctx, chartArea, scales } = chart;
-        if (!scales.r) return;
+          const { ctx, scales } = chart;
+          if (!scales.r) return;
 
-        const rScale = scales.r as any;
-        const centerX = (chartArea.left + chartArea.right) / 2;
-        const centerY = (chartArea.top + chartArea.bottom) / 2;
-        const outerRadius = rScale.drawingArea; // 外圈半徑
+          const rScale = scales.r as any;
+          const centerX = rScale.xCenter;
+          const centerY = rScale.yCenter;
+          const outerRadius = rScale.drawingArea;
 
-        ctx.save();
-        ctx.fillStyle = '#000';
-        ctx.font = 'bold 14px Arial';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
+          ctx.save();
+          ctx.fillStyle = 'rgba(0,0,0,1)';
+          ctx.font = 'bold 14px Arial';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
 
-        const labels = chart.data.labels || [];
-        const dataset = chart.data.datasets[0];
-        if (!dataset) return;
-        const values = dataset.data as number[];
+          const labels = chart.data.labels || [];
+          const values = chart.data.datasets[0].data as number[];
+          const total = labels.length;
 
-        const total = labels.length;
-        const extraOffset = 10;
-        labels.forEach((label, i) => {
-          const angle = (Math.PI * 2 * i) / total - Math.PI / 2; // 從頂部開始
-          
-          // 固定半徑，文字位置在外圈上方
-          const x = centerX + Math.cos(angle) * (outerRadius + 10); // 20px 往外偏移
-          const y = centerY + Math.sin(angle) * (outerRadius + 10);
+          // 與 pointLabels 對齊的半徑
+          const labelRadius = outerRadius + (rScale.options.pointLabels?.padding || 0);
 
-          // 在外圈文字上方寫分數
-          const value = values[i] as number;
-          ctx.fillText(String(value), x, y);
+         labels.forEach((_, i) => {
+          const angle = (Math.PI * 2 * i) / total - Math.PI / 2;
+
+          if (i === 0) {
+            const labelRadius = outerRadius + (rScale.options.pointLabels?.padding || 0);
+            const labelX = centerX + Math.cos(angle) * labelRadius;
+            const labelY = centerY + Math.sin(angle) * labelRadius+5;
+
+            // 數字位置 → 往外推，避免與文字重疊
+            const extraOffset = 16; // 可以視文字大小調整
+            const valueX = labelX + Math.cos(angle) * extraOffset;
+            const valueY = labelY + Math.sin(angle) * extraOffset;
+
+            ctx.fillText(String(values[i]), valueX, valueY);
+          } else {
+            // pointLabels 文字位置
+            const labelRadius = outerRadius + (rScale.options.pointLabels?.padding || 0);
+            const labelX = centerX + Math.cos(angle) * labelRadius;
+            const labelY = centerY + Math.sin(angle) * labelRadius - 10;
+
+            const extraOffset = 16;
+
+            // 🔴 新增：左右微調
+            let horizontalOffset = 0;
+            if (Math.cos(angle) > 0) {
+              horizontalOffset = 12;   // 右邊兩個
+            } else if (Math.cos(angle) < 0) {
+              horizontalOffset = -12;  // 左邊兩個
+            }
+            let verticalOffset = 0;
+            if (Math.sin(angle) > 0) {
+              verticalOffset = -6; // 下方點往上
+            }
+            const valueX =
+              labelX + Math.cos(angle) * extraOffset + horizontalOffset;
+            const valueY =
+              labelY + Math.sin(angle) * extraOffset + verticalOffset;
+
+            ctx.fillText(String(values[i]), valueX, valueY);
+          }
         });
 
         ctx.restore();
@@ -793,13 +823,6 @@ function createRadarChartmob(data: number[]) {
               labelX + Math.cos(angle) * extraOffset + horizontalOffset;
             const valueY =
               labelY + Math.sin(angle) * extraOffset;
-
-
-
-
-
-
-
 
             ctx.fillText(String(values[i]), valueX, valueY);
           }
@@ -1029,7 +1052,8 @@ onBeforeUnmount(() => {
 <template>
  
   <nmd-menu>
-    <nmd-menu-item to="https://vip.udn.com/event/newmedia_genz-workplace-values">全面拆解Z世代職場新秩序</nmd-menu-item>
+    <nmd-menu-item to="https://vip.udn.com/event/newmedia_genz-workplace-values">【現象篇】拆解Z世代改寫職場的5大關鍵</nmd-menu-item>
+    <nmd-menu-item to="https://vip.udn.com/event/newmedia_genz-workplace-stories">【人物故事】Z世代職場真心話</nmd-menu-item>
     <nmd-menu-item to="https://udn.com/newmedia/office/">更多數位專題</nmd-menu-item>
   </nmd-menu>
 
@@ -1146,16 +1170,26 @@ onBeforeUnmount(() => {
 
 
   <NmdFullReadMore 
-    title="全面拆解Z世代職場新秩序"
-    content="本專題透過多位Z世代受訪者的現身故事，拆解這代年輕人對職場的全新想像。當高薪不再是成功唯一指標，他們在找的其實是什麼？"
-    href="https://vip.udn.com/vip/index"
+    title="【現象篇】從自主、彈性到工作意義 拆解Z世代改寫職場的5大關鍵"
+    content="世代更替下，企業面臨吸引與留住Z世代人才的新挑戰。專題解析Z世代職場價值觀與行為，歸納5大核心特質，當高薪不再是唯一成功標準，他們真正尋找的是什麼？"
+    href="https://vip.udn.com/event/newmedia_genz-workplace-values"
     :img-src="url+'MOB/genz_workplace_quiz_pic09_01_mob@2x.jpg'"
     :pad-src="url+'PAD/genz_workplace_quiz_pic09_01_pad@2x.jpg'"
     :pc-src="url+'PC/genz_workplace_quiz_pic09_01_pc@2x.jpg'"
     vertical="center"
-    horizontal="start"  
+    horizontal="start"   
     v-if="showcounter === 25"
-    
+  />
+  <NmdFullReadMore 
+    title="【人物故事】Z世代職場真心話：在無限選擇中，我們如何走出自己的路"
+    content="透過3位Z世代工作者現身說法，描繪Z世代面對不確定時代的共同課題：在沒有標準答案的世界裡，如何定義工作、衡量成功，並走出自己的路。"
+    href="https://vip.udn.com/event/newmedia_genz-workplace-stories"
+    :img-src="url+'MOB/genz_workplace_quiz_pic09_02_mob@2x.jpg'"
+    :pad-src="url+'PAD/genz_workplace_quiz_pic09_02_pad@2x.jpg'"
+    :pc-src="url+'PC/genz_workplace_quiz_pic09_02_pc@2x.jpg'"
+    vertical="center"
+    horizontal="start"   
+    v-if="showcounter === 25"
   />
 
   <div v-if="showcounter === 25" style="background: #f1f1f1">
@@ -1164,7 +1198,7 @@ onBeforeUnmount(() => {
             <template #統籌製作>蔡佩蓉</template>
             <template #視覺設計>陳志儒</template>
             <template #插畫視覺>柳佳妘</template>
-            <template #工程>焦冠儒、李靖元、周融聖</template>
+            <template #工程>李靖元、周融聖</template>
             <template #監製>范凌嘉、林秀姿、董谷音、潘如瑩</template>
             <template #製作單位>聯合報新聞部</template>
             <template #上線日期>2026.01.20</template>
