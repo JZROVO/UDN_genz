@@ -466,7 +466,7 @@ button:active {
     background-color: #FFFFFF;
     border: none;
     border-radius: 50px;
-    font-family: Noto Sans TC;
+    font-family: "Noto Sans TC";
     font-weight: 700;
     font-style: Bold;
     font-size: 28px;
