@@ -667,7 +667,7 @@ const chartRefmob = ref<HTMLCanvasElement | null>(null)
 let chartInstancemob: Chart | null = null
 
 // 範例 normalizeChartData，實際可從 props 或父組件傳入
-//const normalizeChartData = ref<number[]>([80, 65, 90, 75, 60])
+//const normalizeChartData = ref<number[]>([100,100, 83, 100, 100])
 
 function createRadarChartmob(data: number[]) {
   if (!chartRefmob.value) return
@@ -849,13 +849,14 @@ function condition1(): boolean {
 
   // 至少三個且最大減最小 ≤ 15
   if (threeconbine.length >= 3) {
-    const max = Math.max(...threeconbine)
-    const min = Math.min(...threeconbine)
+    const sorted = [...threeconbine].sort((a, b) => b - a);
 
-    if (max - min <= 10) {
-      console.log("by conditon1")
-      return true
-      
+    const max = sorted[0];      // 最大
+    const thirdMax = sorted[2]; // 第三大
+  
+    if (max - thirdMax <= 10) {
+      console.log("by condition1");
+      return true;
     }
   }
 
@@ -986,18 +987,50 @@ function seperate(){
 
 //實作下載
 
-function downloadimg(imgurl: string, filename: string = 'image.jpg'){
-   fetch(imgurl)
-    .then(res => res.blob())           // 取得圖片 blob
+function downloadimg(imgurl: string, filename: string = 'image.jpg') {
+  fetch(imgurl)
+    .then(res => res.blob())
     .then(blob => {
-      const url = URL.createObjectURL(blob); // 產生臨時 URL
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;           // 下載檔名
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);        // 釋放記憶體
+      const img = new Image();
+      const objectUrl = URL.createObjectURL(blob);
+
+      img.onload = () => {
+        // 建立 canvas
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        // 把圖片畫到 canvas（這一步會「去掉 EXIF」）
+        ctx.drawImage(img, 0, 0);
+
+        // 重新輸出成新的 blob
+        canvas.toBlob((newBlob) => {
+          if (!newBlob) return;
+
+          const downloadUrl = URL.createObjectURL(newBlob);
+          const a = document.createElement('a');
+          a.href = downloadUrl;
+          a.download = filename;
+
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+
+          URL.revokeObjectURL(downloadUrl);
+        }, 'image/jpeg', 0.92); // 可依需求調整品質
+
+        URL.revokeObjectURL(objectUrl);
+      };
+
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        console.error('Image load failed');
+      };
+
+      img.src = objectUrl;
     })
     .catch(err => console.error(err));
 }
